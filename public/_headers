@@ -1,0 +1,15 @@
+# 기본 보안 헤더 (지시서 8.9)
+# 주의: 이 파일은 정적 자산에만 적용됩니다. API(Function) 보안 헤더는
+#       functions/api/consultations.ts 에서 직접 설정합니다.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# 해시가 붙는 빌드 자산만 장기 캐시
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

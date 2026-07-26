@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# 상담 신청·완료 화면은 검색 노출 대상이 아닙니다 (지시서 2.1)
+Disallow: /apply
+
+# 최종 도메인 확정 후 아래 줄의 주석을 해제하고 도메인을 교체하세요.
+# Sitemap: https://[FINAL_DOMAIN]/sitemap.xml

@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────
+# Cloudflare Pages 설정 (config 파일 방식)
+# 이 파일이 있으면 Pages가 여기 정의된 바인딩을 사용합니다.
+#
+# 배포 전 필수 1회 작업:
+#   1) npx wrangler d1 create wonsangtaero-db
+#   2) 출력된 database_id 를 아래에 붙여넣고 커밋
+#   3) npm run db:migrate:remote  (테이블 생성)
+# 자세한 순서는 README.md 참고.
+# ─────────────────────────────────────────────────────────────
+name = "wonsangtaero"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wonsangtaero-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

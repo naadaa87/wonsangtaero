@@ -1,0 +1,61 @@
+/* ─────────────────────────────────────────────────────────────
+   원상태로 디자인 토큰 (제작지시서 PART 03 기준)
+   - #36B37E 는 아이콘·강조·라인용, 흰 글자 배경으로 쓰지 않습니다.
+   - 주 CTA 배경은 대비가 확보된 #198754 를 사용합니다.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Color */
+  --green-primary: #36b37e;
+  --green-cta: #198754;
+  --green-cta-hover: #14724668;
+  --green-cta-strong: #147247;
+  --green-sub: #7acb9a;
+  --green-100: #ddf1e6;
+  --green-050: #f1faf5;
+  --green-025: #f7fcf9;
+  --ink: #2f3437;
+  --ink-soft: #4b5459;
+  --gray: #6b7280;
+  --gray-light: #edeff2;
+  --line: #e2e8ec;
+  --line-strong: #c9d3d9;
+  --bg: #ffffff;
+  --bg-soft: #f7f9fa;
+  --danger: #c9364c;
+  --danger-bg: #fdf2f4;
+  --footer-bg: #262c2f;
+
+  /* Typography */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --fs-h1: clamp(2rem, 1.25rem + 2.9vw, 3.375rem);        /* 32 → 54 */
+  --fs-h2: clamp(1.625rem, 1.32rem + 1.35vw, 2.375rem);   /* 26 → 38 */
+  --fs-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --fs-card: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem); /* 18 → 21 */
+  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);    /* 16 → 17 */
+  --fs-caption: 0.9063rem;                                /* 14.5 */
+  --fs-small: 0.8438rem;                                  /* 13.5 */
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --section-y: clamp(64px, 4.5vw + 40px, 120px);
+  --header-h: 76px;
+  --header-h-sm: 62px;
+
+  /* Radius */
+  --r-card: 20px;
+  --r-btn: 14px;
+  --r-input: 12px;
+  --r-chip: 12px;
+
+  /* Shadow */
+  --shadow-card: 0 1px 2px rgba(23, 46, 36, 0.04), 0 12px 32px rgba(23, 46, 36, 0.06);
+  --shadow-pop: 0 6px 16px rgba(23, 46, 36, 0.1), 0 20px 48px rgba(23, 46, 36, 0.1);
+  --shadow-header: 0 1px 0 rgba(23, 46, 36, 0.06), 0 8px 24px rgba(23, 46, 36, 0.05);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}

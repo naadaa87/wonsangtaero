@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>원상태로 | 상업공간 퇴거·원상복구, 범위부터</title>
+    <meta
+      name="description"
+      content="계약과 현장자료를 바탕으로 원상복구 범위를 정리하고, 합의·동일조건 견적·시공관리·완료확인까지 연결합니다."
+    />
+    <meta name="theme-color" content="#198754" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Pretendard Variable (자체 호스팅 · 단일 파일 · font-display: swap) -->
+    <link rel="preload" href="/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/pretendard/pretendard.css" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="원상태로" />
+    <meta property="og:title" content="원상복구, 견적보다 범위가 먼저입니다." />
+    <meta
+      property="og:description"
+      content="계약과 현장자료를 바탕으로 원상복구 범위를 정리하고, 합의·동일조건 견적·시공관리·완료확인까지 연결합니다."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="원상복구, 견적보다 범위가 먼저입니다." />
+    <meta
+      name="twitter:description"
+      content="계약과 현장자료를 바탕으로 원상복구 범위를 정리하고, 합의·동일조건 견적·시공관리·완료확인까지 연결합니다."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!--
+      canonical / og:url 은 최종 도메인 확정 후 아래 형태로 추가합니다. (LAUNCH_CHECKLIST 참고)
+      <link rel="canonical" href="https://[FINAL_DOMAIN]/" />
+      <meta property="og:url" content="https://[FINAL_DOMAIN]/" />
+    -->
+
+    <!-- 구조화 데이터: Organization + Service 만 사용 (지시서 9.2) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "원상태로",
+            "description": "상업공간 퇴거·원상복구 범위 정리·합의·관리·검수·인수를 연결하는 플랫폼",
+            "slogan": "분쟁 없이, 원상태로."
+          },
+          {
+            "@type": "Service",
+            "name": "원상태로 상업공간 원상복구 관리",
+            "serviceType": "상업공간 퇴거·원상복구 범위 진단·합의·견적 비교·시공관리·완료확인",
+            "provider": { "@type": "Organization", "name": "원상태로" },
+            "description": "계약과 현장자료를 바탕으로 원상복구 범위를 정리하고, 합의·동일조건 견적·시공관리·완료확인까지 연결합니다."
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
