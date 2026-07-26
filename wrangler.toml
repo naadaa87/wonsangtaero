@@ -15,4 +15,4 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "wonsangtaero-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "83efdb8b-5618-4985-b403-37c092aabce9"
