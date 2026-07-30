@@ -343,6 +343,32 @@ export function ApplyPage() {
       <main className="apply-main" id="main">
         <h1 className="sr-only">{applyPage.title}</h1>
 
+        <div className="apply-layout">
+          {/* PC 좌측 진행 단계 안내 (지시서 7.1) — 모바일에서는 상단 진행바로 대체 */}
+          <aside className="apply-rail" aria-hidden="true">
+            <p className="apply-rail__title">{applyPage.title}</p>
+            <ol className="apply-rail__steps">
+              {applyPage.steps.map((s, i) => (
+                <li
+                  key={s.key}
+                  className="apply-rail__step"
+                  data-state={i + 1 < step ? 'done' : i + 1 === step ? 'current' : 'todo'}
+                >
+                  <span className="apply-rail__num">
+                    {i + 1 < step ? <Icon name="check" size={15} strokeWidth={2.6} /> : i + 1}
+                  </span>
+                  <span className="apply-rail__label">{s.title}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="apply-rail__note">
+              <Icon name="info" size={16} />
+              신청만으로 유료 서비스 계약이 체결되지는 않습니다.
+            </p>
+          </aside>
+
+          <div className="apply-body">
+
         {/* 진행률 1/4 – 4/4 (지시서 5.1) */}
         <div className="apply-progress">
           <div className="apply-progress__meta">
@@ -697,6 +723,8 @@ export function ApplyPage() {
               {applyNotice}
             </p>
           )}
+        </div>
+          </div>
         </div>
       </main>
     </div>

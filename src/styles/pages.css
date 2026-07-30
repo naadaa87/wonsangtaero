@@ -1,7 +1,7 @@
 /* ── Apply layout ─────────────────────────────────────────── */
 .apply-page {
   min-height: 100dvh;
-  background: var(--green-025);
+  background: var(--bg-soft);
   display: flex;
   flex-direction: column;
 }
@@ -42,9 +42,145 @@
 .apply-main {
   flex: 1;
   width: 100%;
-  max-width: 720px;
+  max-width: 1080px;
   margin-inline: auto;
   padding: clamp(28px, 4vw, 48px) var(--gutter) 64px;
+}
+
+.apply-layout {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.apply-body {
+  min-width: 0;
+  max-width: 720px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* PC 좌측 단계 레일 (지시서 7.1) */
+.apply-rail {
+  display: none;
+}
+
+.apply-rail__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.apply-rail__steps {
+  display: grid;
+  gap: 2px;
+}
+
+.apply-rail__step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.apply-rail__step::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 44px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--line);
+}
+
+.apply-rail__step:last-child::before {
+  display: none;
+}
+
+.apply-rail__num {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--line-strong);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.apply-rail__label {
+  font-size: 0.9688rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.apply-rail__step[data-state='current'] .apply-rail__num {
+  background: var(--green-cta);
+  border-color: var(--green-cta);
+  color: #fff;
+}
+
+.apply-rail__step[data-state='current'] .apply-rail__label {
+  color: var(--ink);
+}
+
+.apply-rail__step[data-state='done'] .apply-rail__num {
+  background: var(--green-100);
+  border-color: var(--green-primary);
+  color: var(--green-deep);
+}
+
+.apply-rail__step[data-state='done'] .apply-rail__label {
+  color: var(--ink-soft);
+}
+
+.apply-rail__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 16px;
+  border-radius: var(--r-card-sm);
+  background: var(--green-100);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--green-deep);
+  word-break: keep-all;
+}
+
+.apply-rail__note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+@media (min-width: 1024px) {
+  .apply-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .apply-rail {
+    display: block;
+    position: sticky;
+    top: 104px;
+  }
+
+  .apply-body {
+    margin-inline: 0;
+  }
+
+  /* PC에서는 좌측 레일이 단계를 안내하므로 상단 진행바를 숨깁니다 */
+  .apply-body > .apply-progress {
+    display: none;
+  }
 }
 
 .apply-progress {

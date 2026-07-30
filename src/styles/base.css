@@ -84,9 +84,9 @@ textarea {
   color: inherit;
 }
 
-/* 앵커 이동 시 고정 헤더에 제목이 가려지지 않게 (지시서 2.4) */
+/* 앵커 이동 시 고정 헤더에 제목이 가려지지 않게 (개선지시서 5.1 · 96px) */
 [id] {
-  scroll-margin-top: calc(var(--header-h) + 20px);
+  scroll-margin-top: var(--anchor-offset);
 }
 
 ::selection {

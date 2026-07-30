@@ -10,11 +10,14 @@ import {
   hero,
   cta,
   applyNotice,
+  trustStrip,
   problems,
+  difference,
   services,
   audience,
   process,
   deliverables,
+  professional,
   trust,
   roleNotices,
   faq,
@@ -43,7 +46,7 @@ export function HomePage() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container">
             <div className="hero__grid">
-              <div>
+              <div className="hero__copy">
                 <p className="hero__eyebrow">{hero.eyebrow}</p>
                 <h1 id="hero-title" className="hero__title">
                   {hero.titleLine1}
@@ -67,52 +70,65 @@ export function HomePage() {
                 </div>
                 <p className="hero__note">
                   <Icon name="info" size={17} />
-                  {applyNotice}
+                  신청만으로 유료 서비스 계약이 체결되지는 않습니다.
                 </p>
               </div>
               <div className="hero__visual">
                 <HeroIllustration />
               </div>
             </div>
-
-            <div className="hero-flow" role="list" aria-label="원상태로 진행 흐름 요약">
-              {hero.flowSteps.map((step, i) => (
-                <Fragment key={step.label}>
-                  {i > 0 && (
-                    <span className="hero-flow__arrow" aria-hidden="true">
-                      <Icon name="chevron-right" size={16} />
-                    </span>
-                  )}
-                  <span className="hero-flow__item" role="listitem">
-                    <Icon name={step.icon as IconName} size={22} />
-                    {step.label}
-                  </span>
-                </Fragment>
-              ))}
-            </div>
           </div>
         </section>
 
-        {/* 03 문제 — 견적 전에 범위를 정해야 하는 이유 */}
-        <section className="section" aria-labelledby="problems-title">
+        {/* 03 Quick trust strip — 범위·합의·관리·인수 */}
+        <section className="trust-strip" aria-label={trustStrip.label}>
+          <div className="container">
+            <ul className="trust-strip__grid">
+              {trustStrip.items.map((item) => (
+                <li key={item.keyword} className="trust-strip__item">
+                  <span className="trust-strip__icon">
+                    <Icon name={item.icon as IconName} size={26} />
+                  </span>
+                  <div>
+                    <span className="trust-strip__keyword">{item.keyword}</span>
+                    <p>{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* 04 문제 — 범위를 정하지 않으면 생기는 연쇄 */}
+        <section className="section section--soft" aria-labelledby="problems-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{problems.eyebrow}</p>
               <h2 id="problems-title" className="section-title">
                 {problems.title}
               </h2>
+              <p className="section-lead">{problems.lead}</p>
             </div>
-            <div className="problem-grid">
-              {problems.cards.map((card) => (
-                <article key={card.keyword} className="problem-card">
-                  <span className="icon-chip">
-                    <Icon name={card.icon as IconName} />
-                  </span>
-                  <span className="problem-card__keyword">{card.keyword}</span>
-                  <p>{card.text}</p>
-                </article>
+
+            <ol className="chain" aria-label="범위를 정하지 않았을 때 생기는 연쇄">
+              {problems.chain.map((node, i) => (
+                <Fragment key={node.keyword}>
+                  {i > 0 && (
+                    <li className="chain__arrow" aria-hidden="true">
+                      <Icon name="chevron-right" size={20} strokeWidth={2.2} />
+                    </li>
+                  )}
+                  <li className="chain__node">
+                    <span className="chain__icon">
+                      <Icon name={node.icon as IconName} size={24} />
+                    </span>
+                    <span className="chain__keyword">{node.keyword}</span>
+                    <p>{node.text}</p>
+                  </li>
+                </Fragment>
               ))}
-            </div>
+            </ol>
+
             <p className="problem-bridge">
               <span className="text-em">{problems.bridgeBrand}</span>
               {problems.bridgeRest}
@@ -120,34 +136,145 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 04 핵심 서비스 — 하나의 연결된 과정 */}
-        <section id="services" className="section section--soft" aria-labelledby="services-title">
+        {/* 05 차이 — 일반 견적 방식과의 비교 */}
+        <section className="section" aria-labelledby="difference-title">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <p className="eyebrow">{difference.eyebrow}</p>
+              <h2 id="difference-title" className="section-title">
+                {difference.title}
+              </h2>
+              <p className="section-lead">{difference.lead}</p>
+            </div>
+
+            <div className="compare">
+              <div className="compare__head" aria-hidden="true">
+                <span className="compare__head-q">{difference.columns.question}</span>
+                <span className="compare__head-a">{difference.columns.common}</span>
+                <span className="compare__head-b">
+                  <Icon name="check-circle" size={18} strokeWidth={2.1} />
+                  {difference.columns.ours}
+                </span>
+              </div>
+              <ul className="compare__rows">
+                {difference.rows.map((row) => (
+                  <li key={row.question} className="compare__row">
+                    <span className="compare__q">{row.question}</span>
+                    <span className="compare__a">
+                      <span className="compare__label">{difference.columns.common}</span>
+                      {row.common}
+                    </span>
+                    <span className="compare__b">
+                      <span className="compare__label">{difference.columns.ours}</span>
+                      <Icon name="check" size={17} strokeWidth={2.4} />
+                      {row.ours}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 06 핵심 서비스 — 하나의 연결된 과정 */}
+        <section id="services" className="section section--green" aria-labelledby="services-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{services.eyebrow}</p>
               <h2 id="services-title" className="section-title">
                 {services.title}
               </h2>
+              <p className="section-lead">{services.caption}</p>
             </div>
-            <div className="service-grid">
-              {services.cards.map((card) => (
-                <article key={card.title} className="service-card">
+            <ol className="service-flow">
+              {services.cards.map((card, i) => (
+                <li key={card.title} className="service-card">
+                  <span className="service-card__step" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className="icon-chip">
                     <Icon name={card.icon as IconName} />
                   </span>
                   <h3>{card.title}</h3>
                   <p>{card.description}</p>
-                </article>
+                  <span className="service-card__output">
+                    <Icon name="document" size={15} strokeWidth={2} />
+                    {card.output}
+                  </span>
+                </li>
               ))}
-            </div>
-            <p className="service-caption">
-              <Icon name="link" size={18} />
-              {services.caption}
-            </p>
+            </ol>
           </div>
         </section>
 
-        {/* 05 이용 대상 — 임차인·임대인·B2B 분기 */}
+        {/* 07 진행 절차 — 상담부터 인수까지 5단계 */}
+        <section id="process" className="section" aria-labelledby="process-title">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <p className="eyebrow">{process.eyebrow}</p>
+              <h2 id="process-title" className="section-title">
+                {process.title}
+              </h2>
+            </div>
+            <ol className="timeline">
+              {process.steps.map((step, i) => (
+                <li key={step.title} className="timeline__step">
+                  <span className="timeline__marker" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div className="timeline__body">
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="note-box process-note">
+              <Icon name="info" size={19} />
+              <span>{process.note}</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 08 결과물 — 남는 문서 3종 */}
+        <section className="section section--soft" aria-labelledby="deliverables-title">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <p className="eyebrow">{deliverables.eyebrow}</p>
+              <h2 id="deliverables-title" className="section-title">
+                {deliverables.title}
+              </h2>
+              <p className="section-lead">{deliverables.description}</p>
+            </div>
+            <div className="doc-grid">
+              {deliverables.docs.map((doc) => (
+                <article key={doc.name} className="doc-card">
+                  <div className="doc-card__head">
+                    <span className="icon-chip">
+                      <Icon name={doc.icon as IconName} />
+                    </span>
+                    <div>
+                      <h3>{doc.name}</h3>
+                      <span className="doc-card__alias">{doc.alias}</span>
+                    </div>
+                  </div>
+                  <p className="doc-card__summary">{doc.summary}</p>
+                  <ul className="doc-card__items">
+                    {doc.items.map((item) => (
+                      <li key={item}>
+                        <Icon name="check" size={16} strokeWidth={2.3} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <p className="doc-note">{deliverables.termNote}</p>
+          </div>
+        </section>
+
+        {/* 09 이용 대상 — 임차인·임대인·B2B 분기 */}
         <section id="audience" className="section" aria-labelledby="audience-title">
           <div className="container">
             <div className="section-head section-head--center">
@@ -179,62 +306,36 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 06 진행 절차 — 상담부터 완료까지 5단계 */}
-        <section id="process" className="section section--green" aria-labelledby="process-title">
+        {/* 10 전문서비스 확장 */}
+        <section className="section section--deep" aria-labelledby="professional-title">
           <div className="container">
             <div className="section-head section-head--center">
-              <p className="eyebrow">{process.eyebrow}</p>
-              <h2 id="process-title" className="section-title">
-                {process.title}
+              <p className="eyebrow eyebrow--inverse">{professional.eyebrow}</p>
+              <h2 id="professional-title" className="section-title">
+                {professional.title}
               </h2>
+              <p className="section-lead">{professional.lead}</p>
             </div>
-            <ol className="process-grid">
-              {process.steps.map((step) => (
-                <li key={step.title} className="process-step">
-                  <span className="process-step__num" aria-hidden="true" />
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
+            <ul className="pro-grid">
+              {professional.items.map((item) => (
+                <li key={item.name} className="pro-card">
+                  <span className="pro-card__icon">
+                    <Icon name={item.icon as IconName} size={24} />
+                  </span>
+                  <h3>{item.name}</h3>
+                  <p>{item.text}</p>
                 </li>
               ))}
-            </ol>
-            <div className="note-box process-note">
-              <Icon name="info" size={19} />
-              <span>{process.note}</span>
-            </div>
+            </ul>
+            <p className="pro-notice">
+              <Icon name="info" size={17} />
+              {professional.notice}
+            </p>
           </div>
         </section>
 
-        {/* 07 결과물 — 공사 뒤에도 남는 문서 */}
-        <section className="section" aria-labelledby="deliverables-title">
-          <div className="container deliverables-grid">
-            <div className="deliverables-copy">
-              <div className="section-head">
-                <p className="eyebrow">{deliverables.eyebrow}</p>
-                <h2 id="deliverables-title" className="section-title">
-                  {deliverables.title}
-                </h2>
-                <p className="section-desc">{deliverables.description}</p>
-              </div>
-            </div>
-            <div className="deliverables-list">
-              <div className="deliverables-list__head">
-                <Icon name="document" size={22} />
-                {deliverables.listTitle}
-              </div>
-              <ul>
-                {deliverables.items.map((item) => (
-                  <li key={item}>
-                    <Icon name="check" size={18} strokeWidth={2.2} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 08 신뢰 원칙 — 숫자보다 운영구조 */}
-        <section id="trust" className="section section--soft" aria-labelledby="trust-title">
+        {/* 11 신뢰 원칙 — 숫자보다 운영구조 */}
+        <section id="trust" className="section" aria-labelledby="trust-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{trust.eyebrow}</p>
@@ -269,8 +370,8 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 09 FAQ */}
-        <section id="faq" className="section" aria-labelledby="faq-title">
+        {/* 12 FAQ */}
+        <section id="faq" className="section section--soft" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{faq.eyebrow}</p>
@@ -282,7 +383,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 10 최종 CTA */}
+        {/* 13 최종 CTA */}
         <section className="final-cta" aria-labelledby="final-cta-title">
           <div className="container final-cta__inner">
             <h2 id="final-cta-title">{finalCta.titleLine1}</h2>
