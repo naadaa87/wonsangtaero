@@ -56,14 +56,19 @@ export const cta = {
 export const applyNotice =
   '신청만으로 유료 서비스 계약이 체결되지는 않습니다. 현장과 자료를 확인한 뒤 진행 범위와 비용을 먼저 안내드립니다.'
 
+/**
+ * 헤더 메뉴. anchor 는 메인 페이지 앵커, to 는 별도 경로입니다.
+ * 둘 중 하나만 채웁니다.
+ */
 export const nav = {
   items: [
     { label: '서비스', anchor: '#services' },
     { label: '진행 절차', anchor: '#process' },
     { label: '이용 대상', anchor: '#audience' },
+    { label: '폐업 지원금', to: '/support' },
     { label: '신뢰 원칙', anchor: '#trust' },
     { label: 'FAQ', anchor: '#faq' },
-  ],
+  ] as readonly { label: string; anchor?: string; to?: string }[],
 } as const
 
 export const hero = {
@@ -310,6 +315,31 @@ export const deliverables = {
   termNote: '소비자 화면에서는 「원복 범위 정리서」를 기본 명칭으로 사용하고 영문은 보조로 표기합니다.',
 } as const
 
+/** 메인에 넣는 폐업·철거 지원금 요약 — 상세는 /support 로 연결 */
+export const subsidyTeaser = {
+  eyebrow: '폐업·철거 지원금',
+  title: '공사 일정을 잡기 전에,\n받을 수 있는 지원금부터 확인하세요.',
+  lead: '점포철거비 지원은 공사를 시작하기 전에 신청해야 합니다. 임대인의 명도 요구에 쫓겨 철거부터 하면, 자격이 되는 분도 지원을 받지 못합니다.',
+  points: [
+    {
+      icon: 'alert',
+      title: '순서가 전부입니다',
+      text: '신청과 사전 확인을 거친 뒤에 철거해야 합니다. 공사를 먼저 끝내면 지원 대상에서 빠집니다.',
+    },
+    {
+      icon: 'evidence',
+      title: '증빙은 범위 진단과 같습니다',
+      text: '철거 전 사진과 계약·면적 자료는 복구 범위를 정리할 때 쓰는 자료와 거의 같습니다.',
+    },
+    {
+      icon: 'approve',
+      title: '준비를 맡기셔도 됩니다',
+      text: '적격 확인부터 정산 서류 정리까지 함께 진행합니다. 지원 여부와 금액은 보장하지 않습니다.',
+    },
+  ],
+  linkLabel: '폐업·철거 지원금 자세히 보기',
+} as const
+
 /** 퇴거 과정에서 이어지는 전문서비스 (지시서 5.8) — 자격자 직접계약 원칙을 함께 고지 */
 export const professional = {
   eyebrow: '확장 서비스',
@@ -423,7 +453,13 @@ export const faq = {
       id: 'subsidy',
       question: '폐업지원금도 받을 수 있나요?',
       answer:
-        '공고 요건과 준비자료를 확인하는 데 도움을 드릴 수 있으나, 지원 여부와 금액을 보장하지 않습니다. 신청 시점의 공식 공고를 다시 확인해야 합니다.',
+        '점포철거비 지원은 공사를 시작하기 전에 신청하고 확인을 받아야 합니다. 철거를 먼저 끝내면 요건을 갖춰도 대상에서 빠지므로, 복구 범위를 정리하는 단계에서 함께 확인하는 편이 안전합니다. 원상태로는 요건 확인과 자료 준비를 돕지만 지원 여부와 금액은 보장하지 않습니다. 자세한 내용은 폐업 지원금 안내 페이지에서 확인하실 수 있습니다.',
+    },
+    {
+      id: 'subsidy-agency',
+      question: '지원금 신청을 대신 해 주실 수 있나요?',
+      answer:
+        '적격 확인, 일정 역산, 증빙·서류 준비, 정산 자료 정리까지 원상태로가 함께 진행합니다. 다만 보수를 받고 행정기관 제출 서류를 대신 작성·제출하는 업무는 자격이 필요하므로, 그 부분이 필요하면 제휴 행정사와 고객이 직접 계약합니다.',
     },
     {
       id: 'region',

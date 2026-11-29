@@ -86,6 +86,7 @@ export const SIDO_LIST = [
 
 export const APPLY_SOURCES = [
   'hero', 'header', 'audience', 'final', 'mobile_bar', 'complete', 'notfound', 'direct',
+  'support', 'support_hero', 'support_calc', 'support_final', 'home_subsidy', 'menu',
 ] as const
 
 /** 접수 API로 전송되는 페이로드 형태 */

@@ -79,11 +79,17 @@ export function Header() {
           </Link>
 
           <nav className="site-nav" aria-label="주요 메뉴">
-            {nav.items.map((item) => (
-              <a key={item.anchor} href={`/${item.anchor}`} onClick={onAnchorClick}>
-                {item.label}
-              </a>
-            ))}
+            {nav.items.map((item) =>
+              item.to ? (
+                <Link key={item.to} to={item.to} onClick={onAnchorClick}>
+                  {item.label}
+                </Link>
+              ) : (
+                <a key={item.anchor} href={`/${item.anchor}`} onClick={onAnchorClick}>
+                  {item.label}
+                </a>
+              ),
+            )}
           </nav>
 
           <div className="header-cta">
@@ -127,12 +133,19 @@ export function Header() {
             </button>
           </div>
           <nav aria-label="주요 메뉴">
-            {nav.items.map((item) => (
-              <a key={item.anchor} href={`/${item.anchor}`} onClick={onAnchorClick}>
-                {item.label}
-                <Icon name="chevron-right" size={18} />
-              </a>
-            ))}
+            {nav.items.map((item) =>
+              item.to ? (
+                <Link key={item.to} to={item.to} onClick={onAnchorClick}>
+                  {item.label}
+                  <Icon name="chevron-right" size={18} />
+                </Link>
+              ) : (
+                <a key={item.anchor} href={`/${item.anchor}`} onClick={onAnchorClick}>
+                  {item.label}
+                  <Icon name="chevron-right" size={18} />
+                </a>
+              ),
+            )}
           </nav>
           <div className="mobile-menu__cta">
             <button

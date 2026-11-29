@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { MobileCtaBar } from '../components/MobileCtaBar'
@@ -17,6 +17,7 @@ import {
   audience,
   process,
   deliverables,
+  subsidyTeaser,
   professional,
   trust,
   roleNotices,
@@ -232,6 +233,38 @@ export function HomePage() {
             <div className="note-box process-note">
               <Icon name="info" size={19} />
               <span>{process.note}</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 07-B 폐업·철거 지원금 — 상세는 /support */}
+        <section className="section section--green" aria-labelledby="subsidy-title">
+          <div className="container">
+            <div className="subsidy-teaser">
+              <div className="subsidy-teaser__copy">
+                <p className="eyebrow">{subsidyTeaser.eyebrow}</p>
+                <h2 id="subsidy-title" className="section-title">
+                  {subsidyTeaser.title}
+                </h2>
+                <p className="section-lead">{subsidyTeaser.lead}</p>
+                <Link className="btn btn--primary btn--lg" to="/support">
+                  {subsidyTeaser.linkLabel}
+                  <Icon name="arrow-right" size={18} />
+                </Link>
+              </div>
+              <ul className="subsidy-teaser__points">
+                {subsidyTeaser.points.map((p) => (
+                  <li key={p.title}>
+                    <span className="icon-chip icon-chip--sm">
+                      <Icon name={p.icon as IconName} size={20} />
+                    </span>
+                    <div>
+                      <h3>{p.title}</h3>
+                      <p>{p.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

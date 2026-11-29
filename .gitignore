@@ -1,0 +1,20 @@
+# 의존성
+node_modules/
+
+# 빌드 결과물 (Cloudflare Pages가 빌드 시 생성)
+dist/
+.wrangler/
+
+# 환경변수·비밀키 (절대 커밋하지 않습니다)
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# 로그·캐시
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/
+.idea/
+*.tsbuildinfo
