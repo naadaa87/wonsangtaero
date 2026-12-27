@@ -40,7 +40,7 @@ export const operational = {
 
 export const brand = {
   name: '원상태로',
-  slogan: '분쟁 없이, 원상태로.',
+  slogan: '철거부터 원상복구까지, 한 번에 원상태로.',
   category: '철거·원상복구 관리 플랫폼',
   coreMessage: '철거·원상복구, 견적보다 범위가 먼저입니다.',
   oneLiner:
@@ -66,7 +66,7 @@ export const applyNotice =
  */
 export const nav = {
   items: [
-    { label: '서비스', to: '/services' },
+    { label: '서비스 안내', to: '/services' },
     { label: '진행 절차', anchor: '#process' },
     { label: '폐업 지원금', to: '/support' },
     { label: '퇴거 가이드', to: '/guide' },
@@ -503,7 +503,7 @@ export const faq = {
       id: 'subsidy',
       question: '폐업지원금도 받을 수 있나요?',
       answer:
-        '점포철거비 지원은 공사를 시작하기 전에 신청하고 확인을 받아야 합니다. 철거를 먼저 끝내면 요건을 갖춰도 대상에서 빠지므로, 범위를 정리하는 단계에서 함께 확인하는 편이 안전합니다. 원상태로는 요건 확인과 자료 준비를 돕지만 지원 여부와 금액은 보장하지 않습니다. 자세한 내용은 폐업 지원금 안내 페이지에서 확인하실 수 있습니다.',
+        '신청 시기와 지원 조건은 공고에 따라 달라질 수 있습니다. 공사 일정을 정하기 전에 최신 공고를 확인하세요. 원상태로는 요건 확인과 자료 준비를 돕지만 지원 여부와 금액은 보장하지 않습니다. 자세한 내용은 폐업 지원금 안내 페이지에서 확인하실 수 있습니다.',
     },
     {
       id: 'subsidy-agency',
@@ -534,7 +534,7 @@ export const footer = {
   description:
     '원상태로는 범위를 먼저 정리하고, 확인된 시공팀 배정부터 완료 검수·정산까지 관리하는 철거·원상복구 플랫폼입니다.',
   siteLinks: [
-    { label: '서비스', to: '/services' },
+    { label: '서비스 안내', to: '/services' },
     { label: '폐업 지원금', to: '/support' },
     { label: '퇴거 가이드', to: '/guide' },
     { label: '파트너 모집', to: '/partners' },

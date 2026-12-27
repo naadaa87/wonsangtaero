@@ -64,15 +64,21 @@ export function ApplyPage() {
 
   // 쿼리로 전달된 고객 유형·유입 경로 (지시서 2.4)
   const initial = useMemo(() => {
-    const draft = loadDraft()
+    const saved = loadDraft()
     const qsType = searchParams.get('applicantType') ?? ''
     const qsSource = searchParams.get('source') ?? ''
     const qsService = searchParams.get('service') ?? ''
+    // 상세 화면에서 넘어올 때 다른 신청 유형의 임시 저장값이 끼어들지 않도록 합니다.
+    const hasService = SERVICE_TYPES.some((o) => o.value === qsService)
+    const hasType = APPLICANT_TYPES.some((o) => o.value === qsType)
+    const switchFlow = (hasType && saved.applicantType !== qsType) ||
+      (saved.applicantType === PARTNER_APPLICANT && !hasType && (hasService || (qsSource && qsSource !== 'partners' && qsSource !== 'menu')))
+    const draft = switchFlow ? {} : saved
     // 서비스 상세에서 넘어온 경우 해당 서비스를 미리 선택합니다
     const draftServices = draft.serviceTypes ?? []
     const serviceTypes =
-      SERVICE_TYPES.some((o) => o.value === qsService) && !draftServices.includes(qsService)
-        ? [...draftServices, qsService]
+      hasService && !draftServices.includes(qsService)
+        ? qsService === 'unsure' ? [qsService] : [...draftServices.filter((s) => s !== 'unsure'), qsService]
         : draftServices
     return {
       draft,
@@ -88,6 +94,7 @@ export function ApplyPage() {
   }, [])
 
   const [step, setStep] = useState(() => {
+    if (initial.applicantType === PARTNER_APPLICANT && initial.source === 'partners' && !initial.draft.step) return 2
     const saved = initial.draft.step
     return saved && saved >= 1 && saved <= 3 ? saved : 1
   })
@@ -221,7 +228,7 @@ export function ApplyPage() {
     track('apply_step_complete', { step })
     setSubmitError(null)
     setStep((s) => Math.min(TOTAL_STEPS, s + 1))
-    requestAnimationFrame(() => cardRef.current?.scrollIntoView({ block: 'start' }))
+    requestAnimationFrame(() => window.scrollTo({top:0, behavior:'instant'}))
   }
 
   const goPrev = () => {
@@ -232,7 +239,7 @@ export function ApplyPage() {
       return
     }
     setStep((s) => Math.max(1, s - 1))
-    requestAnimationFrame(() => cardRef.current?.scrollIntoView({ block: 'start' }))
+    requestAnimationFrame(() => window.scrollTo({top:0, behavior:'instant'}))
   }
 
   const toggleIn = (list: string[], value: string, set: (v: string[]) => void) => {
@@ -499,6 +506,7 @@ export function ApplyPage() {
 
         {/* 진행률 1/4 – 4/4 (지시서 5.1) */}
         <div className="apply-progress">
+          <strong className="form-title">{pageTitle}</strong>
           <div className="apply-progress__meta">
             <span className="apply-progress__count">
               {step}
@@ -527,6 +535,9 @@ export function ApplyPage() {
                 data-state={i + 1 < step ? 'done' : i + 1 === step ? 'current' : 'todo'}
               />
             ))}
+          </div>
+          <div className="progress-labels" aria-hidden="true">
+            {steps.map((s, i) => <span key={s.key} data-reached={i+1<=step}>{s.title}</span>)}
           </div>
         </div>
 

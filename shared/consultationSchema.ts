@@ -30,6 +30,7 @@ export const SERVICE_TYPES: Option[] = [
   { value: 'signage', label: '간판·외부 시설물 철거' },
   { value: 'waste', label: '폐기물·집기 처리' },
   { value: 'vacancy', label: '공실 정비' },
+  { value: 'plus', label: '플러스 서비스' },
   { value: 'unsure', label: '아직 잘 모르겠어요' },
 ]
 

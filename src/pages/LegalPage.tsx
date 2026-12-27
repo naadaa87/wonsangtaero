@@ -9,7 +9,7 @@ import { usePageMeta } from '../lib/usePageMeta'
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   usePageMeta({ title: `${doc.title} | 원상태로` })
   return (
-    <div>
+    <div className="ws">
       <Header />
       <main id="main" className="legal-main">
         <div className="legal-head">

@@ -7,7 +7,7 @@ import { usePageMeta } from '../lib/usePageMeta'
 export function NotFoundPage() {
   usePageMeta({ title: '페이지를 찾을 수 없습니다 | 원상태로', noIndex: true })
   return (
-    <div>
+    <div className="ws">
       <Header />
       <main id="main" className="notfound-main">
         <div>

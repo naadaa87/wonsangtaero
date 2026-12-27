@@ -1,174 +1,89 @@
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
-import { MobileCtaBar } from '../components/MobileCtaBar'
-import { PageHero } from '../components/PageHero'
-import { FinalCta } from '../components/FinalCta'
-import { FaqAccordion } from '../components/FaqAccordion'
-import { Icon } from '../components/Icon'
-import { cta, applyNotice } from '../content/siteContent'
-import {
-  findService,
-  serviceList,
-  serviceDetail,
-  servicesPage,
-  type ServiceItem,
-} from '../content/servicesContent'
-import { track } from '../lib/analytics'
+import { Action, Accordion, Label, Checks, Glyph } from '../components/Design'
+import { services } from '../content/design'
+import { findService } from '../content/servicesContent'
 import { usePageMeta } from '../lib/usePageMeta'
 import { NotFoundPage } from './NotFoundPage'
 
 export function ServiceDetailPage() {
   const { slug } = useParams()
-  const service = findService(slug)
-  // 없는 서비스 주소는 404 화면으로
-  if (!service) return <NotFoundPage />
-  // key 로 서비스가 바뀔 때 FAQ 열림 상태를 초기화합니다
-  return <ServiceDetail key={service.slug} service={service} />
+  const index = services.findIndex((item) => item.slug === slug)
+  return index < 0 ? <NotFoundPage /> : <Detail key={slug} index={index} />
 }
 
-function ServiceDetail({ service }: { service: ServiceItem }) {
-  usePageMeta({
-    title: `${service.name} | 원상태로`,
-    description: service.short,
-  })
-  const navigate = useNavigate()
-  const applyUrl = `/apply?source=service_detail&service=${service.slug}`
-
-  const goApply = () => {
-    track('apply_cta_click', { placement: 'service_detail' })
-    navigate(applyUrl)
-  }
-
-  const others = serviceList.filter((s) => s.slug !== service.slug)
-
+function Detail({ index }: { index: number }) {
+  const item = services[index]
+  const original = findService(item.slug)
+  const to = `/apply?source=${item.slug === 'plus' ? 'home_plus' : 'service_detail'}&service=${item.slug}`
+  usePageMeta({ title: item.name + ' | 원상태로', description: item.intro })
   return (
-    <div className="has-mobile-cta">
+    <div className="ws">
       <Header />
-
-      <main id="main">
-        <PageHero
-          id="service-title"
-          eyebrow={service.forWhom}
-          title={service.name}
-          description={service.description}
-        >
-          <button type="button" className="btn btn--primary btn--lg" onClick={goApply}>
-            {cta.primary}
-          </button>
-          <Link className="btn btn--secondary btn--lg" to="/services">
-            {servicesPage.listTitle} 전체 보기
-          </Link>
-        </PageHero>
-
-        {/* 포함 작업 · 현장 확인 항목 */}
-        <section className="section section--soft" aria-label={`${service.name} 작업 내용`}>
-          <div className="container">
-            <div className="grid-2 grid-2--top">
-              <article className="card card--flat">
-                <h2 className="card__title">{serviceDetail.includesTitle}</h2>
-                <ul className="check-list">
-                  {service.includes.map((item) => (
-                    <li key={item}>
-                      <Icon name="check" size={17} strokeWidth={2.4} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <article className="card card--flat">
-                <h2 className="card__title">{serviceDetail.checksTitle}</h2>
-                <ul className="check-list">
-                  {service.checks.map((item) => (
-                    <li key={item}>
-                      <Icon name="scope" size={17} strokeWidth={2} />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </div>
+      <main id="main" className="wrap">
+        <div className="crumb">
+          <Link to="/services">서비스 안내</Link> / {item.label}
+        </div>
+        <section className="detailHero">
+          <div>
+            <Label>원상태로 서비스</Label>
+            <h1>{item.name}</h1>
+            <p>{item.intro}</p>
+            <Action to={to} icon="write">
+              {item.label} 상담
+            </Action>
           </div>
+          <img src={`/brand/wst/s${index}.webp`} alt="" />
         </section>
-
-        {/* 견적 요인 · 주의점 */}
-        <section className="section" aria-labelledby="cost-title">
-          <div className="container container--narrow">
-            <div className="section-head section-head--center">
-              <h2 id="cost-title" className="section-title">
-                {serviceDetail.costTitle}
-              </h2>
-              <p className="section-lead">{serviceDetail.costLead}</p>
-            </div>
-            <ol className="num-list">
-              {service.costFactors.map((item, i) => (
-                <li key={item}>
-                  <span className="num-list__num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ol>
-            <div className="note-box detail-caution" role="note">
-              <Icon name="alert" size={19} />
-              <span>
-                <strong>{serviceDetail.cautionTitle}</strong>
-                {service.caution}
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="section section--soft" aria-labelledby="service-faq-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <h2 id="service-faq-title" className="section-title">
-                {serviceDetail.faqTitle}
-              </h2>
-            </div>
-            <FaqAccordion items={service.faqs} idPrefix="svc-faq" />
-          </div>
-        </section>
-
-        {/* 다른 서비스 */}
-        <section className="section" aria-labelledby="others-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <h2 id="others-title" className="section-title">
-                {serviceDetail.othersTitle}
-              </h2>
-            </div>
-            <div className="svc-menu svc-menu--compact">
-              {others.map((item) => (
-                <Link key={item.slug} to={`/services/${item.slug}`} className="svc-menu__card">
-                  <span className="icon-chip">
-                    <Icon name={item.icon} />
-                  </span>
-                  <h3>{item.name}</h3>
-                  <span className="svc-menu__more">
-                    {servicesPage.detailLabel}
-                    <Icon name="arrow-right" size={16} />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <FinalCta
-          id="service-cta-title"
-          title={serviceDetail.ctaTitle}
-          sub={serviceDetail.ctaSub}
-          label={cta.primary}
-          note={applyNotice}
-          onClick={goApply}
-        />
+        <div className="compare">
+          <article>
+            <h3>주요 작업 범위</h3>
+            <Checks items={item.work} />
+          </article>
+          <article>
+            <h3>미리 준비하면 좋은 자료</h3>
+            <Checks items={item.prep} />
+          </article>
+        </div>
+        <aside className="tip">
+          <b>{item.audience}</b>
+          <p>{item.tip}</p>
+        </aside>
+        {original && (
+          <section className="moreDetails">
+            <details id="cost-title">
+              <summary>
+                견적에 영향을 주는 조건
+                <Glyph name="plus" size={22} />
+              </summary>
+              <div className="desc">
+                <Checks items={original.costFactors} />
+              </div>
+            </details>
+            <details>
+              <summary>
+                현장에서 확인하는 세부 항목
+                <Glyph name="plus" size={22} />
+              </summary>
+              <div className="desc">
+                <Checks items={original.checks} />
+                <p>{original.caution}</p>
+              </div>
+            </details>
+            <Accordion items={original.faqs} prefix="svc-faq" />
+          </section>
+        )}
+        <div className="actions central">
+          <Action to="/services" tone="line" icon="grid">
+            서비스 전체 보기
+          </Action>
+          <Action tone="dark" to={to}>
+            상담 신청하기
+          </Action>
+        </div>
       </main>
-
       <Footer />
-      <MobileCtaBar to={applyUrl} />
     </div>
   )
 }

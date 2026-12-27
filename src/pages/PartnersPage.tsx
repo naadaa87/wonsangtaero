@@ -1,244 +1,106 @@
-import { useNavigate } from 'react-router-dom'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
-import { MobileCtaBar } from '../components/MobileCtaBar'
-import { PageHero } from '../components/PageHero'
-import { FinalCta } from '../components/FinalCta'
-import { FaqAccordion } from '../components/FaqAccordion'
-import { Icon } from '../components/Icon'
-import { roleNotices } from '../content/siteContent'
+import { Action, Accordion, Subhead, Checks, Glyph } from '../components/Design'
 import {
-  partnersHero,
+  partnerSteps,
   partnerBenefits,
   partnerTargets,
-  partnerSteps,
   partnerAssignment,
   partnerEvaluation,
   partnerRules,
   partnerFaq,
-  partnerCta,
 } from '../content/partnersContent'
-import { track } from '../lib/analytics'
 import { usePageMeta } from '../lib/usePageMeta'
-
-const APPLY_URL = '/apply?applicantType=partner&source=partners'
-
+const action = '/apply?applicantType=partner&source=partners'
 export function PartnersPage() {
   usePageMeta({
-    title: '파트너 모집 | 원상태로',
-    description: partnersHero.description,
+    title: '시공 파트너 모집 | 원상태로',
+    description: '철거·원상복구, 외부 시설물, 폐기물 처리 파트너 지원과 등록 절차를 안내합니다.',
   })
-  const navigate = useNavigate()
-
-  const goApply = () => {
-    track('apply_cta_click', { placement: 'partners' })
-    navigate(APPLY_URL)
-  }
-
+  const more = [
+    ['모집 대상', partnerTargets.items],
+    ['지원부터 약정까지', partnerSteps.steps.map((step) => step.title + ' · ' + step.description)],
+    ['현장 배정 방식', partnerAssignment.order.map((step) => step.title + ' · ' + step.text)],
+    ['평가 기준', partnerEvaluation.items.map((item) => item.title + ' · ' + item.text)],
+    ['시공 파트너 운영 규칙', partnerRules.items],
+  ] as const
   return (
-    <div className="has-mobile-cta">
+    <div className="ws">
       <Header />
-
       <main id="main">
-        <PageHero
-          id="partners-title"
-          eyebrow={partnersHero.eyebrow}
+        <Subhead
+          tag="시공 파트너 모집"
+          image="crew"
           title={
             <>
-              {partnersHero.titleLine1}
+              일할 범위가 분명한 현장,
               <br />
-              <span className="text-em">{partnersHero.titleEm}</span>
-              {partnersHero.titleSuffix}
+              함께할 시공팀을 찾습니다.
             </>
           }
-          description={partnersHero.description}
-        >
-          <button type="button" className="btn btn--primary btn--lg" onClick={goApply}>
-            {partnersHero.ctaLabel}
-          </button>
-          <a className="btn btn--secondary btn--lg" href="#partner-steps">
-            {partnersHero.secondaryLabel}
-          </a>
-        </PageHero>
-
-        {/* 파트너가 얻는 것 */}
-        <section className="section section--soft" aria-labelledby="benefits-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{partnerBenefits.eyebrow}</p>
-              <h2 id="benefits-title" className="section-title">
-                {partnerBenefits.title}
-              </h2>
-            </div>
-            <div className="grid-4">
-              {partnerBenefits.items.map((item) => (
-                <article key={item.title} className="card">
-                  <span className="icon-chip">
-                    <Icon name={item.icon} />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="note-box partner-fee" role="note">
-              <Icon name="info" size={19} />
-              <span>{partnerBenefits.feeNote}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* 모집 대상 */}
-        <section className="section" aria-labelledby="targets-title">
-          <div className="container container--narrow">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{partnerTargets.eyebrow}</p>
-              <h2 id="targets-title" className="section-title">
-                {partnerTargets.title}
-              </h2>
-            </div>
-            <ul className="check-list check-list--cols check-list--boxed">
-              {partnerTargets.items.map((item) => (
-                <li key={item}>
-                  <Icon name="check" size={17} strokeWidth={2.4} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="note-box partner-target-note" role="note">
-              <Icon name="shield" size={19} />
-              <span>{partnerTargets.note}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* 등록 절차 */}
-        <section id="partner-steps" className="section section--green" aria-labelledby="steps-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{partnerSteps.eyebrow}</p>
-              <h2 id="steps-title" className="section-title">
-                {partnerSteps.title}
-              </h2>
-            </div>
-            <ol className="timeline">
-              {partnerSteps.steps.map((step, i) => (
-                <li key={step.title} className="timeline__step">
-                  <span className="timeline__marker" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <div className="timeline__body">
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* 배정 방식 */}
-        <section className="section" aria-labelledby="assign-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{partnerAssignment.eyebrow}</p>
-              <h2 id="assign-title" className="section-title">
-                {partnerAssignment.title}
-              </h2>
-              <p className="section-lead">{partnerAssignment.lead}</p>
-            </div>
-            <ol className="grid-4 order-grid">
-              {partnerAssignment.order.map((item, i) => (
-                <li key={item.title} className="card">
-                  <span className="order-grid__num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="note-box partner-assign-note" role="note">
-              <Icon name="info" size={19} />
-              <span>{partnerAssignment.note}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* 평가 기준 */}
-        <section className="section section--soft" aria-labelledby="eval-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{partnerEvaluation.eyebrow}</p>
-              <h2 id="eval-title" className="section-title">
-                {partnerEvaluation.title}
-              </h2>
-            </div>
-            <div className="grid-3">
-              {partnerEvaluation.items.map((item) => (
-                <article key={item.title} className="card">
-                  <span className="icon-chip">
-                    <Icon name={item.icon} />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 운영 규칙 */}
-        <section className="section" aria-labelledby="rules-title">
-          <div className="container container--narrow">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{partnerRules.eyebrow}</p>
-              <h2 id="rules-title" className="section-title">
-                {partnerRules.title}
-              </h2>
-            </div>
-            <ol className="num-list">
-              {partnerRules.items.map((item, i) => (
-                <li key={item}>
-                  <span className="num-list__num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ol>
-            <div className="note-box partner-rule-note" role="note">
-              <Icon name="alert" size={19} />
-              <span>{partnerRules.note}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="section section--soft" aria-labelledby="partner-faq-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <h2 id="partner-faq-title" className="section-title">
-                {partnerFaq.title}
-              </h2>
-            </div>
-            <FaqAccordion items={partnerFaq.items} idPrefix="partner-faq" />
-            <p className="page-footnote">{roleNotices[0]}</p>
-          </div>
-        </section>
-
-        <FinalCta
-          id="partner-cta-title"
-          title={partnerCta.title}
-          sub={partnerCta.sub}
-          label={partnersHero.ctaLabel}
-          note={partnerCta.note}
-          onClick={goApply}
+          description="철거, 원상복구, 외부 시설물, 폐기물 처리 분야의 파트너를 모집합니다."
         />
+        <div className="wrap">
+          <section className="compare">
+            <article>
+              <h3>현장에 들어가기 전에</h3>
+              <Checks
+                items={[
+                  '등록비·광고비·견적 참여비 없이 지원',
+                  '지역과 공종, 일정을 맞춰 현장 연결',
+                  '합의한 범위와 수량을 토대로 견적 작성',
+                  '변경 작업은 사전 승인, 검수 후 약정일 정산',
+                ]}
+              />
+            </article>
+            <article>
+              <h3>등록을 위해 확인하는 자료</h3>
+              <Checks
+                items={[
+                  '사업자 정보와 공종별 면허·자격',
+                  '가입한 보험과 보유 장비',
+                  '주요 시공 사진과 경력',
+                  '활동 지역과 팀 구성',
+                ]}
+              />
+            </article>
+          </section>
+          <aside className="tip" id="partner-steps">
+            <b>파트너 등록 절차</b>
+            <p>
+              지원서를 검토한 뒤 개별 연락을 드립니다. 관련 서류와 작업 이력을 확인하고 시범 현장을 거쳐
+              등록합니다. 현장 배정은 지역과 수요에 따라 달라집니다.
+            </p>
+            <p>{partnerBenefits.feeNote}</p>
+          </aside>
+          <div className="actions central">
+            <Action to={action} icon="write">
+              파트너 지원하기
+            </Action>
+          </div>
+          <div className="faqs partnerFaq">
+            <div>
+              <h2>등록과 운영 기준</h2>
+              <p className="lead">약정 전에 확인할 사항을 모아두었습니다.</p>
+            </div>
+            <div>
+              {more.map(([heading, list]) => (
+                <details key={heading}>
+                  <summary>
+                    {heading}
+                    <Glyph name="plus" size={22} />
+                  </summary>
+                  <div className="desc">
+                    <Checks items={list} />
+                  </div>
+                </details>
+              ))}
+              <Accordion prefix="partner-faq" items={partnerFaq.items} />
+            </div>
+          </div>
+        </div>
       </main>
-
       <Footer />
-      <MobileCtaBar label={partnersHero.ctaLabel} to={APPLY_URL} />
     </div>
   )
 }

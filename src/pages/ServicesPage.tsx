@@ -1,153 +1,76 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
-import { MobileCtaBar } from '../components/MobileCtaBar'
-import { PageHero } from '../components/PageHero'
-import { FinalCta } from '../components/FinalCta'
-import { Icon } from '../components/Icon'
-import { cta, applyNotice, plus, finalCta } from '../content/siteContent'
-import { serviceList, servicesPage, plusServices } from '../content/servicesContent'
-import { track } from '../lib/analytics'
+import { Action, Label, Subhead } from '../components/Design'
+import { services } from '../content/design'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export function ServicesPage() {
   usePageMeta({
     title: '서비스 안내 | 원상태로',
-    description: servicesPage.description,
+    description:
+      '상가·사무실 원상복구, 인테리어 철거, 간판과 외부 시설물 철거, 폐기물 처리, 공실 정비를 한곳에서 알아보세요.',
   })
-  const navigate = useNavigate()
-
-  const goApply = (service?: string) => {
-    track('apply_cta_click', { placement: 'services' })
-    const params = new URLSearchParams({ source: 'services' })
-    if (service) params.set('service', service)
-    navigate(`/apply?${params.toString()}`)
-  }
-
+  const text = [
+    '계약서와 입주 당시 사진을 대조해 작업 범위와 수량을 구체화합니다.',
+    '남길 시설과 철거할 시설을 나눠 임대인과 함께 볼 수 있는 표로 정리합니다.',
+    '이미 다른 업체에서 진행한 공사도 합의된 범위를 기준으로 살펴봅니다.',
+    '공사 전후 사진, 세부내역과 비용 증빙을 정리합니다. 지원 여부와 금액은 보장하지 않습니다.',
+  ]
+  const plus = services[5]
   return (
-    <div className="has-mobile-cta">
+    <div className="ws">
       <Header />
-
       <main id="main">
-        <PageHero
-          id="services-page-title"
-          eyebrow={servicesPage.eyebrow}
-          title={
-            <>
-              {servicesPage.titleLine1}
-              <br />
-              <span className="text-em">{servicesPage.titleEm}</span>
-              {servicesPage.titleSuffix}
-            </>
-          }
-          description={servicesPage.description}
-        >
-          <button type="button" className="btn btn--primary btn--lg" onClick={() => goApply()}>
-            {cta.primary}
-          </button>
-          <a className="btn btn--secondary btn--lg" href="#plus">
-            {servicesPage.plusTitle}
-          </a>
-        </PageHero>
-
-        {/* 기본 서비스 5종 */}
-        <section className="section section--soft" aria-labelledby="svc-list-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <h2 id="svc-list-title" className="section-title">
-                {servicesPage.listTitle}
-              </h2>
-              <p className="section-lead">{servicesPage.listLead}</p>
-            </div>
-
-            <div className="svc-rows">
-              {serviceList.map((item) => (
-                <article key={item.slug} id={item.slug} className="svc-row">
-                  <div className="svc-row__main">
-                    <div className="svc-row__head">
-                      <span className="icon-chip">
-                        <Icon name={item.icon} />
-                      </span>
-                      <div>
-                        <h3>{item.name}</h3>
-                        <p className="svc-row__for">{item.forWhom}</p>
-                      </div>
-                    </div>
-                    <p className="svc-row__desc">{item.short}</p>
-                    <div className="svc-row__actions">
-                      <Link className="btn btn--secondary" to={`/services/${item.slug}`}>
-                        {servicesPage.detailLabel}
-                        <Icon name="arrow-right" size={18} />
-                      </Link>
-                      <button
-                        type="button"
-                        className="btn btn--ghost"
-                        onClick={() => goApply(item.slug)}
-                      >
-                        이 서비스로 견적 신청
-                      </button>
-                    </div>
-                  </div>
-                  <ul className="svc-row__chips" aria-label={`${item.name}에 포함되는 작업`}>
-                    {item.includes.map((inc) => (
-                      <li key={inc}>{inc}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-
-            <div className="note-box svc-excluded" role="note">
-              <Icon name="info" size={19} />
-              <span>
-                <strong>{servicesPage.excludedTitle}</strong>
-                {servicesPage.excluded}
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* 플러스 서비스 */}
-        <section id="plus" className="section" aria-labelledby="plus-page-title">
-          <div className="container">
-            <div className="section-head section-head--center">
-              <p className="eyebrow">{plus.eyebrow}</p>
-              <h2 id="plus-page-title" className="section-title">
-                {plus.title}
-              </h2>
-              <p className="section-lead">{servicesPage.plusLead}</p>
-            </div>
-            <div className="grid-2">
-              {plusServices.map((item) => (
-                <article key={item.name} className="card">
-                  <span className="icon-chip">
-                    <Icon name={item.icon} />
-                  </span>
-                  <h3>{item.name}</h3>
-                  <span className="card__label">{item.when}</span>
-                  <p>{item.what}</p>
-                </article>
-              ))}
-            </div>
-            <div className="note-box plus-notice" role="note">
-              <Icon name="shield" size={19} />
-              <span>{plus.notice}</span>
-            </div>
-          </div>
-        </section>
-
-        <FinalCta
-          id="services-cta-title"
-          title={finalCta.titleLine1}
-          sub={finalCta.titleLine2}
-          label={cta.primary}
-          note={applyNotice}
-          onClick={() => goApply()}
+        <Subhead
+          tag="서비스 안내"
+          title="공간을 비우는 일, 필요한 만큼만."
+          description="전체 원상복구부터 한 가지 작업까지 상황에 맞는 서비스를 선택하세요."
+          image="plans"
         />
+        <div className="wrap serviceList">
+          {services.map((s, i) => (
+            <Link
+              className="serviceCard"
+              key={s.slug}
+              id={s.slug === 'plus' ? 'plus-overview' : s.slug}
+              to={'/services/' + s.slug}
+            >
+              <img alt="" src={`/brand/wst/s${i}.webp`} />
+              <div>
+                <h3>{s.name}</h3>
+                <p>{s.intro}</p>
+                <b>자세히 보기</b>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <section className="wrap exclusions">
+          <p>
+            건물 전체 해체와 석면 해체·제거는 기본 작업 범위에서 제외합니다. 별도 확인이 필요한 경우 전문
+            업체로 연결합니다.
+          </p>
+        </section>
+        <section id="plus" className="block pale">
+          <div className="wrap">
+            <Label>플러스 서비스</Label>
+            <h2>공사 전후, 따로 확인할 일이 있다면</h2>
+            <div className="plusList">
+              {plus.work.map((t, i) => (
+                <article key={t}>
+                  <h3>{t}</h3>
+                  <p>{text[i]}</p>
+                </article>
+              ))}
+            </div>
+            <p className="note">{plus.tip}</p>
+            <Action tone="dark" to="/apply?source=home_plus&service=plus">
+              플러스 서비스 상담
+            </Action>
+          </div>
+        </section>
       </main>
-
       <Footer />
-      <MobileCtaBar to="/apply?source=services" />
     </div>
   )
 }

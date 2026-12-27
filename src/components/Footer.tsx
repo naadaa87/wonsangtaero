@@ -1,38 +1,46 @@
 import { Link } from 'react-router-dom'
-import { footer, roleNotices, operational } from '../content/siteContent'
 import { Logo } from './Logo'
+import { nav, footer, roleNotices, operational } from '../content/siteContent'
+import { Glyph } from './Design'
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__grid">
-          <div className="site-footer__brand">
+    <footer>
+      <div className="wrap">
+        <div className="footNav">
+          <Link to="/" aria-label="원상태로 홈">
             <Logo inverse />
-            <p>{footer.description}</p>
-          </div>
-          <nav className="site-footer__links" aria-label="바로가기">
-            {[...footer.siteLinks, ...footer.legalLinks].map((link) => (
-              <Link key={link.to} to={link.to}>
-                {link.label}
+          </Link>
+          <nav aria-label="바로가기">
+            {nav.items.map((item) => (
+              <Link key={item.label} to={item.to ?? '/' + item.anchor}>
+                {item.label}
               </Link>
             ))}
           </nav>
         </div>
-
-        <div className="site-footer__notice">
-          <h3>서비스 역할 안내</h3>
-          <ul>
-            {roleNotices.map((notice) => (
-              <li key={notice}>{notice}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="site-footer__bottom">
+        <p>
+          {roleNotices[0]}
+          <br />
+          {roleNotices[1]}
+        </p>
+        <details className="roles">
+          <summary>
+            서비스 역할 안내
+            <Glyph name="plus" size={18} />
+          </summary>
+          {roleNotices.slice(2).map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+          {operational.businessInfo === null && <p>{footer.pendingInfoNote}</p>}
+        </details>
+        <div className="legal">
           <span>{footer.copyright}</span>
-          {/* 사업자 정보·연락처는 확정 전까지 게시하지 않습니다 (지시서 4.10·10.2) */}
-          {operational.businessInfo === null && <span>{footer.pendingInfoNote}</span>}
+          {footer.legalLinks.map((l) => (
+            <Link key={l.to} to={l.to}>
+              {l.label}
+            </Link>
+          ))}
         </div>
       </div>
     </footer>
