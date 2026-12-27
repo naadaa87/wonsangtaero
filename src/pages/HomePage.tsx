@@ -13,22 +13,26 @@ import {
   trustStrip,
   problems,
   difference,
+  serviceMenu,
   services,
   audience,
   process,
   deliverables,
   subsidyTeaser,
-  professional,
+  plus,
+  partnerBand,
   trust,
   roleNotices,
   faq,
   finalCta,
+  meta,
 } from '../content/siteContent'
+import { serviceList, servicesPage } from '../content/servicesContent'
 import { track } from '../lib/analytics'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export function HomePage() {
-  usePageMeta({ title: '원상태로 | 상업공간 퇴거·원상복구, 범위부터' })
+  usePageMeta({ title: meta.title, description: meta.description })
   const navigate = useNavigate()
 
   const goApply = (placement: string, applicantType?: string) => {
@@ -71,7 +75,7 @@ export function HomePage() {
                 </div>
                 <p className="hero__note">
                   <Icon name="info" size={17} />
-                  신청만으로 유료 서비스 계약이 체결되지는 않습니다.
+                  {hero.note}
                 </p>
               </div>
               <div className="hero__visual">
@@ -81,7 +85,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 03 Quick trust strip — 범위·합의·관리·인수 */}
+        {/* 03 Quick trust strip — 범위확인서·확인된 시공팀·사전 승인·검수 후 정산 */}
         <section className="trust-strip" aria-label={trustStrip.label}>
           <div className="container">
             <ul className="trust-strip__grid">
@@ -137,7 +141,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 05 차이 — 일반 견적 방식과의 비교 */}
+        {/* 05 차이 — 견적부터 받는 방식과의 비교 */}
         <section className="section" aria-labelledby="difference-title">
           <div className="container">
             <div className="section-head section-head--center">
@@ -177,12 +181,51 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 06 핵심 서비스 — 하나의 연결된 과정 */}
+        {/* 06 서비스 메뉴 — 필요한 작업만 고르기 */}
         <section id="services" className="section section--green" aria-labelledby="services-title">
           <div className="container">
             <div className="section-head section-head--center">
-              <p className="eyebrow">{services.eyebrow}</p>
+              <p className="eyebrow">{serviceMenu.eyebrow}</p>
               <h2 id="services-title" className="section-title">
+                {serviceMenu.title}
+              </h2>
+              <p className="section-lead">{serviceMenu.lead}</p>
+            </div>
+            <div className="svc-menu">
+              {serviceList.map((item) => (
+                <Link key={item.slug} to={`/services/${item.slug}`} className="svc-menu__card">
+                  <span className="icon-chip">
+                    <Icon name={item.icon} />
+                  </span>
+                  <h3>{item.name}</h3>
+                  <p>{item.short}</p>
+                  <span className="svc-menu__more">
+                    {servicesPage.detailLabel}
+                    <Icon name="arrow-right" size={16} />
+                  </span>
+                </Link>
+              ))}
+              <Link to="/services#plus" className="svc-menu__card svc-menu__card--plus">
+                <span className="icon-chip">
+                  <Icon name="plus" />
+                </span>
+                <h3>{servicesPage.plusTitle}</h3>
+                <p>{servicesPage.plusLead}</p>
+                <span className="svc-menu__more">
+                  {serviceMenu.moreLabel}
+                  <Icon name="arrow-right" size={16} />
+                </span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 06-B 관리 방식 — 어떤 서비스든 같은 순서, 같은 문서 */}
+        <section className="section" aria-labelledby="manage-title">
+          <div className="container">
+            <div className="section-head section-head--center">
+              <p className="eyebrow">{services.eyebrow}</p>
+              <h2 id="manage-title" className="section-title">
                 {services.title}
               </h2>
               <p className="section-lead">{services.caption}</p>
@@ -208,8 +251,8 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 07 진행 절차 — 상담부터 인수까지 5단계 */}
-        <section id="process" className="section" aria-labelledby="process-title">
+        {/* 07 진행 절차 — 신청부터 정산까지 6단계 */}
+        <section id="process" className="section section--soft" aria-labelledby="process-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{process.eyebrow}</p>
@@ -270,7 +313,7 @@ export function HomePage() {
         </section>
 
         {/* 08 결과물 — 남는 문서 3종 */}
-        <section className="section section--soft" aria-labelledby="deliverables-title">
+        <section className="section" aria-labelledby="deliverables-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{deliverables.eyebrow}</p>
@@ -308,7 +351,7 @@ export function HomePage() {
         </section>
 
         {/* 09 이용 대상 — 임차인·임대인·B2B 분기 */}
-        <section id="audience" className="section" aria-labelledby="audience-title">
+        <section id="audience" className="section section--soft" aria-labelledby="audience-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{audience.eyebrow}</p>
@@ -339,18 +382,18 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* 10 전문서비스 확장 */}
-        <section className="section section--deep" aria-labelledby="professional-title">
+        {/* 10 플러스 서비스 — 범위에 이견이 있을 때 더하는 상품 */}
+        <section className="section section--deep" aria-labelledby="plus-title">
           <div className="container">
             <div className="section-head section-head--center">
-              <p className="eyebrow eyebrow--inverse">{professional.eyebrow}</p>
-              <h2 id="professional-title" className="section-title">
-                {professional.title}
+              <p className="eyebrow eyebrow--inverse">{plus.eyebrow}</p>
+              <h2 id="plus-title" className="section-title">
+                {plus.title}
               </h2>
-              <p className="section-lead">{professional.lead}</p>
+              <p className="section-lead">{plus.lead}</p>
             </div>
             <ul className="pro-grid">
-              {professional.items.map((item) => (
+              {plus.items.map((item) => (
                 <li key={item.name} className="pro-card">
                   <span className="pro-card__icon">
                     <Icon name={item.icon as IconName} size={24} />
@@ -362,7 +405,7 @@ export function HomePage() {
             </ul>
             <p className="pro-notice">
               <Icon name="info" size={17} />
-              {professional.notice}
+              {plus.notice}
             </p>
           </div>
         </section>
@@ -403,8 +446,37 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* 11-B 파트너 모집 — 상세는 /partners */}
+        <section className="section section--green" aria-labelledby="partner-band-title">
+          <div className="container">
+            <div className="partner-band">
+              <div className="partner-band__copy">
+                <p className="eyebrow">{partnerBand.eyebrow}</p>
+                <h2 id="partner-band-title" className="section-title">
+                  {partnerBand.title}
+                </h2>
+                <p className="section-lead">{partnerBand.lead}</p>
+              </div>
+              <div className="partner-band__side">
+                <ul className="partner-band__points">
+                  {partnerBand.points.map((point) => (
+                    <li key={point}>
+                      <Icon name="check-circle" size={20} strokeWidth={2} />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Link className="btn btn--secondary btn--lg" to="/partners">
+                  {partnerBand.linkLabel}
+                  <Icon name="arrow-right" size={18} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 12 FAQ */}
-        <section id="faq" className="section section--soft" aria-labelledby="faq-title">
+        <section id="faq" className="section" aria-labelledby="faq-title">
           <div className="container">
             <div className="section-head section-head--center">
               <p className="eyebrow">{faq.eyebrow}</p>

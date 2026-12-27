@@ -7,6 +7,7 @@ import './styles/chrome.css'
 import './styles/home.css'
 import './styles/pages.css'
 import './styles/support.css'
+import './styles/sub.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

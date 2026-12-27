@@ -6,7 +6,7 @@
  *  2) 허용값·길이·형식 서버 재검증 (shared/consultationSchema)
  *  3) Turnstile Siteverify
  *  4) 최근 중복 접수 확인
- *  5) D1 저장 (동의 시각·약관 버전 포함)
+ *  5) D1 저장 (동의 시각·약관 버전 포함, 0002 마이그레이션 전 DB도 호환)
  *  6) 추측하기 어려운 접수번호 반환, 선택적 무PII 알림
  *
  * 보안 원칙 (지시서 8.6~8.9):
@@ -14,7 +14,11 @@
  *  - 원본 IP·User-Agent를 상담 데이터로 저장하지 않습니다.
  *  - _headers 는 Function 응답에 적용되지 않으므로 보안 헤더를 여기서 직접 설정합니다.
  */
-import { validateConsultation, POLICY_VERSION } from '../../shared/consultationSchema'
+import {
+  validateConsultation,
+  POLICY_VERSION,
+  type ConsultationInput,
+} from '../../shared/consultationSchema'
 
 interface Env {
   DB: D1Database
@@ -45,6 +49,24 @@ function generateConsultationId(): string {
   for (const b of bytes) code += alphabet[b % alphabet.length]
   const yy = String(new Date().getUTCFullYear()).slice(-2)
   return `WSR-${yy}-${code}`
+}
+
+/** 0002 마이그레이션(service_types·partner_info 컬럼) 적용 전 DB인지 판별 */
+function isMissingColumnError(err: unknown): boolean {
+  const message = err instanceof Error ? err.message : String(err)
+  return /no column named|has no column/i.test(message)
+}
+
+/**
+ * 새 컬럼이 없는 DB에서는 서비스 종류·파트너 정보를 note 앞에 붙여 보존합니다.
+ * 운영자가 D1 콘솔에서 그대로 읽을 수 있는 형태입니다.
+ */
+function legacyNote(value: ConsultationInput): string | null {
+  const parts: string[] = []
+  if (value.partner) parts.push(`[파트너 지원] ${JSON.stringify(value.partner)}`)
+  else if (value.serviceTypes.length > 0) parts.push(`[서비스] ${value.serviceTypes.join(', ')}`)
+  if (value.note) parts.push(value.note)
+  return parts.length > 0 ? parts.join('\n') : null
 }
 
 function normalizeOrigin(value: string): string {
@@ -132,42 +154,59 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
 
     // 5) 저장
     const consultationId = generateConsultationId()
-    await env.DB.prepare(
-      `INSERT INTO consultations (
-        id, applicant_type, space_type, region_sido, region_sigungu,
+    const baseColumns = `id, applicant_type, space_type, region_sido, region_sigungu,
         area_range, exit_date, stage, concerns, materials,
         contact_name, contact_phone, contact_email, contact_method, contact_time,
         note, privacy_consent, privacy_consented_at, marketing_consent, marketing_consented_at,
-        policy_version, source, created_at, created_ts
-      ) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24)`,
-    )
-      .bind(
-        consultationId,
-        value.applicantType,
-        value.spaceType,
-        value.region.sido,
-        value.region.sigungu,
-        value.areaRange,
-        value.exitDate || null,
-        value.stage,
-        JSON.stringify(value.concerns),
-        JSON.stringify(value.materials),
-        value.contact.name,
-        value.contact.phone,
-        value.contact.email || null,
-        value.contact.method,
-        value.contact.timeRange,
-        value.note || null,
-        1,
-        nowIso,
-        value.marketingConsent ? 1 : 0,
-        value.marketingConsent ? nowIso : null,
-        POLICY_VERSION,
-        value.source,
-        nowIso,
-        nowTs,
+        policy_version, source, created_at, created_ts`
+    const baseValues = (note: string | null) => [
+      consultationId,
+      value.applicantType,
+      value.spaceType,
+      value.region.sido,
+      value.region.sigungu,
+      value.areaRange,
+      value.exitDate || null,
+      value.stage,
+      JSON.stringify(value.concerns),
+      JSON.stringify(value.materials),
+      value.contact.name,
+      value.contact.phone,
+      value.contact.email || null,
+      value.contact.method,
+      value.contact.timeRange,
+      note,
+      1,
+      nowIso,
+      value.marketingConsent ? 1 : 0,
+      value.marketingConsent ? nowIso : null,
+      POLICY_VERSION,
+      value.source,
+      nowIso,
+      nowTs,
+    ]
+
+    try {
+      await env.DB.prepare(
+        `INSERT INTO consultations (${baseColumns}, service_types, partner_info)
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24,?25,?26)`,
       )
-      .run()
+        .bind(
+          ...baseValues(value.note || null),
+          JSON.stringify(value.serviceTypes),
+          value.partner ? JSON.stringify(value.partner) : null,
+        )
+        .run()
+    } catch (err) {
+      // 0002 마이그레이션 적용 전 DB: 기존 컬럼만으로 저장하고 내용은 note 에 보존
+      if (!isMissingColumnError(err)) throw err
+      await env.DB.prepare(
+        `INSERT INTO consultations (${baseColumns})
+         VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,?20,?21,?22,?23,?24)`,
+      )
+        .bind(...baseValues(legacyNote(value)))
+        .run()
+    }
 
     // 6) 선택적 운영자 알림 — 개인정보 없는 최소 페이로드, 실패해도 접수는 유지 (지시서 8.5)
     if (env.LEAD_NOTIFICATION_URL) {

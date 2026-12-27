@@ -6,6 +6,9 @@ import { completePage, applyPage } from '../content/siteContent'
 import {
   APPLICANT_TYPES,
   SPACE_TYPES,
+  SERVICE_TYPES,
+  PARTNER_TRADES,
+  PARTNER_APPLICANT,
   CONCERNS,
   labelOf,
 } from '../../shared/consultationSchema'
@@ -17,6 +20,8 @@ interface CompleteState {
   receivedAt: string
   summary: {
     applicantType: string
+    serviceTypes?: string[]
+    trades?: string[]
     spaceType: string
     sido: string
     sigungu: string
@@ -32,7 +37,7 @@ function isCompleteState(value: unknown): value is CompleteState {
 }
 
 export function ApplyCompletePage() {
-  usePageMeta({ title: '상담 신청 완료 | 원상태로', noIndex: true })
+  usePageMeta({ title: '접수 완료 | 원상태로', noIndex: true })
   const location = useLocation()
   const navigate = useNavigate()
   const state = isCompleteState(location.state) ? location.state : null
@@ -45,6 +50,10 @@ export function ApplyCompletePage() {
   if (!state) return null
 
   const { summary } = state
+  const isPartner = summary?.applicantType === PARTNER_APPLICANT
+  const nextSteps = isPartner ? completePage.partnerNextSteps : completePage.nextSteps
+  const listLabel = (options: typeof SERVICE_TYPES, values: string[] | undefined) =>
+    (values ?? []).map((v) => labelOf(options, v)).join(', ') || '-'
 
   return (
     <div className="apply-page">
@@ -65,8 +74,8 @@ export function ApplyCompletePage() {
           <span className="complete-hero__badge">
             <Icon name="check-circle" size={40} strokeWidth={1.9} />
           </span>
-          <h1>{completePage.title}</h1>
-          <p>{completePage.description}</p>
+          <h1>{isPartner ? completePage.partnerTitle : completePage.title}</h1>
+          <p>{isPartner ? completePage.partnerDescription : completePage.description}</p>
         </div>
 
         <div className="receipt-card">
@@ -83,27 +92,42 @@ export function ApplyCompletePage() {
         {summary && (
           <section className="summary-card" aria-labelledby="summary-title">
             <h2 id="summary-title">{completePage.summaryTitle}</h2>
-            <dl>
-              <dt>고객 유형</dt>
-              <dd>{labelOf(APPLICANT_TYPES, summary.applicantType)}</dd>
-              <dt>업종</dt>
-              <dd>{labelOf(SPACE_TYPES, summary.spaceType)}</dd>
-              <dt>지역</dt>
-              <dd>
-                {summary.sido} {summary.sigungu}
-              </dd>
-              <dt>종료 예정일</dt>
-              <dd>{summary.exitDate || '미정'}</dd>
-              <dt>선택한 문제</dt>
-              <dd>{summary.concerns.map((c) => labelOf(CONCERNS, c)).join(', ')}</dd>
-            </dl>
+            {isPartner ? (
+              <dl>
+                <dt>신청 유형</dt>
+                <dd>{labelOf(APPLICANT_TYPES, summary.applicantType)}</dd>
+                <dt>주 공종</dt>
+                <dd>{listLabel(PARTNER_TRADES, summary.trades)}</dd>
+                <dt>활동 지역</dt>
+                <dd>
+                  {summary.sido} {summary.sigungu}
+                </dd>
+              </dl>
+            ) : (
+              <dl>
+                <dt>고객 유형</dt>
+                <dd>{labelOf(APPLICANT_TYPES, summary.applicantType)}</dd>
+                <dt>필요한 서비스</dt>
+                <dd>{listLabel(SERVICE_TYPES, summary.serviceTypes)}</dd>
+                <dt>업종</dt>
+                <dd>{labelOf(SPACE_TYPES, summary.spaceType)}</dd>
+                <dt>지역</dt>
+                <dd>
+                  {summary.sido} {summary.sigungu}
+                </dd>
+                <dt>종료·공사 예정일</dt>
+                <dd>{summary.exitDate || '미정'}</dd>
+                <dt>선택한 문제</dt>
+                <dd>{summary.concerns.map((c) => labelOf(CONCERNS, c)).join(', ')}</dd>
+              </dl>
+            )}
           </section>
         )}
 
         <section className="steps-card" aria-labelledby="next-title">
           <h2 id="next-title">{completePage.nextStepsTitle}</h2>
           <ol>
-            {completePage.nextSteps.map((stepItem) => (
+            {nextSteps.map((stepItem) => (
               <li key={stepItem.title}>
                 <div>
                   <strong>{stepItem.title}</strong>
@@ -123,10 +147,17 @@ export function ApplyCompletePage() {
           <Link to="/" className="btn btn--secondary btn--lg">
             {completePage.homeButton}
           </Link>
-          <Link to="/#faq-materials" className="btn btn--primary btn--lg">
-            {completePage.materialsButton}
-            <Icon name="arrow-right" size={18} />
-          </Link>
+          {isPartner ? (
+            <Link to="/partners#partner-steps" className="btn btn--primary btn--lg">
+              {completePage.partnerGuideButton}
+              <Icon name="arrow-right" size={18} />
+            </Link>
+          ) : (
+            <Link to="/#faq-materials" className="btn btn--primary btn--lg">
+              {completePage.materialsButton}
+              <Icon name="arrow-right" size={18} />
+            </Link>
+          )}
         </div>
       </main>
     </div>

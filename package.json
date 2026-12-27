@@ -10,8 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc -b --pretty false",
     "cf:dev": "npm run build && wrangler pages dev dist",
-    "db:migrate:local": "wrangler d1 execute wonsangtaero-db --local --file=./migrations/0001_create_consultations.sql",
-    "db:migrate:remote": "wrangler d1 execute wonsangtaero-db --remote --file=./migrations/0001_create_consultations.sql"
+    "db:migrate:local": "wrangler d1 execute wonsangtaero-db --local --file=./migrations/0001_create_consultations.sql && wrangler d1 execute wonsangtaero-db --local --file=./migrations/0002_add_service_and_partner.sql",
+    "db:migrate:remote": "wrangler d1 execute wonsangtaero-db --remote --file=./migrations/0001_create_consultations.sql",
+    "db:migrate:remote:0002": "wrangler d1 execute wonsangtaero-db --remote --file=./migrations/0002_add_service_and_partner.sql"
   },
   "dependencies": {
     "react": "^19.2.8",

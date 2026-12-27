@@ -1,0 +1,507 @@
+/* ─────────────────────────────────────────────────────────────
+   2026-12 플랫폼 개편에서 추가한 스타일
+   - 메인: 서비스 메뉴, 파트너 모집 띠
+   - 하위 페이지 공용: 그리드, 카드, 체크 목록, 번호 목록
+   - 서비스 목록(/services), 퇴거 가이드(/guide)
+   하위 페이지 히어로는 지원금 안내의 .support-hero 를 그대로 씁니다.
+   ───────────────────────────────────────────────────────────── */
+
+/* ══════════ 공용 그리드·카드 ══════════ */
+.grid-2,
+.grid-3,
+.grid-4 {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.container--narrow {
+  max-width: 920px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--card-pad);
+}
+
+.card h3 {
+  margin-top: 16px;
+  font-size: var(--fs-card);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.card p {
+  margin-top: 8px;
+  font-size: var(--fs-cardbody);
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.card__label {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--green-100);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.card__label + p {
+  margin-top: 12px;
+}
+
+.card .card__title {
+  margin-top: 0;
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.card .card__title--sm {
+  font-size: var(--fs-card);
+  font-weight: 700;
+}
+
+/* 체크 목록 */
+.check-list {
+  display: grid;
+  gap: 11px;
+  margin-top: 18px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: var(--fs-cardbody);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.check-list svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--green-cta);
+}
+
+.check-list--boxed {
+  margin-top: 0;
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: #fff;
+}
+
+/* 번호 목록 */
+.num-list {
+  display: grid;
+  gap: 12px;
+}
+
+.num-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card-sm);
+  background: #fff;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.num-list__num,
+.order-grid__num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green-100);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: var(--green-deep);
+}
+
+.order-grid .card h3 {
+  margin-top: 14px;
+}
+
+/* 섹션 안 안내 박스 간격 */
+.svc-excluded,
+.plus-notice,
+.partner-fee,
+.partner-target-note,
+.partner-assign-note,
+.partner-rule-note,
+.detail-caution,
+.guide-note {
+  margin-top: clamp(20px, 2vw, 32px);
+}
+
+.note-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.page-footnote {
+  max-width: 820px;
+  margin: clamp(20px, 2vw, 32px) auto 0;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(24px, 2.4vw, 40px);
+}
+
+/* 히어로에 버튼이 세 개 들어가는 가이드 페이지 */
+.support-hero__actions .btn {
+  min-width: 0;
+}
+
+/* 푸터 링크가 여섯 개로 늘어 줄바꿈 허용 */
+.site-footer__links {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+/* ══════════ 메인: 서비스 메뉴 ══════════ */
+.svc-menu {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.svc-menu__card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--card-pad);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.svc-menu__card:hover {
+  border-color: var(--green-sub);
+  box-shadow: var(--shadow-card-lg);
+  transform: translateY(-2px);
+}
+
+.svc-menu__card h3 {
+  margin-top: 16px;
+  font-size: var(--fs-card);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.svc-menu__card p {
+  margin-top: 8px;
+  font-size: var(--fs-cardbody);
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.svc-menu__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--green-cta);
+}
+
+.svc-menu__card--plus {
+  background: var(--green-025);
+  border-style: dashed;
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+.svc-menu--compact .svc-menu__more {
+  padding-top: 14px;
+}
+
+/* ══════════ 메인: 파트너 모집 띠 ══════════ */
+.partner-band {
+  display: grid;
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: clamp(24px, 3.4vw, 52px);
+  box-shadow: var(--shadow-card);
+}
+
+.partner-band__copy .section-lead {
+  margin-top: 14px;
+}
+
+.partner-band__points {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.partner-band__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.partner-band__points svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--green-cta);
+}
+
+/* ══════════ 서비스 목록 (/services) ══════════ */
+.svc-rows {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.svc-row {
+  display: grid;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--card-pad);
+  box-shadow: var(--shadow-card);
+  scroll-margin-top: var(--anchor-offset);
+}
+
+.svc-row__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.svc-row__head h3 {
+  font-size: var(--fs-h3);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.svc-row__for {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--green-deep);
+  word-break: keep-all;
+}
+
+.svc-row__desc {
+  margin-top: 16px;
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.svc-row__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.svc-row__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+}
+
+.svc-row__chips li {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* ══════════ 퇴거 가이드 (/guide) ══════════ */
+.guide-steps {
+  display: grid;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.guide-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 16px;
+  padding-bottom: 28px;
+}
+
+.guide-step:last-child {
+  padding-bottom: 0;
+}
+
+.guide-step::before {
+  content: '';
+  position: absolute;
+  left: 53px;
+  top: 34px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.guide-step:last-child::before {
+  display: none;
+}
+
+.guide-step__when {
+  position: relative;
+  z-index: 1;
+  align-self: start;
+  display: inline-flex;
+  justify-content: center;
+  padding: 7px 8px;
+  border-radius: 999px;
+  background: var(--green-cta);
+  font-size: var(--fs-small);
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.guide-step h3 {
+  padding-top: 4px;
+  font-size: var(--fs-card);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.guide-step p {
+  margin-top: 8px;
+  font-size: var(--fs-cardbody);
+  line-height: 1.62;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* ══════════ 반응형 ══════════ */
+@media (max-width: 767px) {
+  .svc-row__actions .btn,
+  .cta-links .btn,
+  .partner-band .btn {
+    width: 100%;
+  }
+
+  .num-list li {
+    padding: 14px 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .svc-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-2--top {
+    align-items: start;
+  }
+
+  .check-list--cols {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 32px;
+  }
+
+  .guide-step {
+    grid-template-columns: 128px 1fr;
+    gap: 22px;
+  }
+
+  .guide-step::before {
+    left: 63px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-3,
+  .svc-menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4,
+  .svc-menu--compact {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .partner-band {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .svc-row {
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+
+  .svc-row__chips {
+    padding-top: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-menu__card {
+    transition: none;
+  }
+
+  .svc-menu__card:hover {
+    transform: none;
+  }
+}

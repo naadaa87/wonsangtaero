@@ -6,17 +6,75 @@
  */
 
 /** 약관·개인정보 문서 버전. 문서를 개정하면 이 값을 함께 올립니다. */
-export const POLICY_VERSION = '2026-07-26.draft'
+export const POLICY_VERSION = '2026-12-28.draft'
 
 export type Option = { value: string; label: string; description?: string }
 
 export const APPLICANT_TYPES: Option[] = [
-  { value: 'tenant', label: '임차인', description: '퇴거·원상복구를 준비하는 매장·사무실 임차인' },
-  { value: 'landlord', label: '임대인', description: '공간을 돌려받는 건물주' },
+  { value: 'tenant', label: '임차인', description: '퇴거·이전·폐업을 준비하는 매장·사무실' },
+  { value: 'landlord', label: '임대인', description: '공간을 돌려받거나 공실을 정비하려는 건물주' },
   { value: 'manager', label: '관리자·PM', description: '건물 관리·자산관리 담당자' },
   { value: 'franchise', label: '프랜차이즈 본사', description: '가맹점 폐점·이전을 관리하는 본사' },
-  { value: 'partner', label: '파트너', description: '시공사·전문가 등 협업 제안' },
+  { value: 'interior', label: '인테리어 업체', description: '시공 전에 기존 시설 철거가 필요한 업체' },
+  { value: 'partner', label: '파트너 지원', description: '철거·원상복구 시공팀으로 등록하려는 업체' },
   { value: 'etc', label: '기타', description: '위에 해당하지 않는 경우' },
+]
+
+/** 파트너 지원 여부 — 폼 단계와 검증 항목이 달라집니다. */
+export const PARTNER_APPLICANT = 'partner'
+
+/** 필요한 서비스 (고객 신청, 복수 선택) */
+export const SERVICE_TYPES: Option[] = [
+  { value: 'restoration', label: '상가·사무실 원상복구' },
+  { value: 'demolition', label: '인테리어 철거' },
+  { value: 'signage', label: '간판·외부 시설물 철거' },
+  { value: 'waste', label: '폐기물·집기 처리' },
+  { value: 'vacancy', label: '공실 정비' },
+  { value: 'unsure', label: '아직 잘 모르겠어요' },
+]
+
+/** 파트너 지원 선택지 */
+export const PARTNER_TRADES: Option[] = [
+  { value: 'demolition', label: '철거' },
+  { value: 'ceiling', label: '천장(텍스·경량)' },
+  { value: 'floor', label: '바닥' },
+  { value: 'paint', label: '도장' },
+  { value: 'electric', label: '전기' },
+  { value: 'plumbing', label: '설비·배관' },
+  { value: 'signage', label: '간판' },
+  { value: 'waste', label: '폐기물 수집·운반' },
+  { value: 'interior', label: '실내건축 전반' },
+]
+
+export const PARTNER_TEAM_SIZES: Option[] = [
+  { value: '1_2', label: '1–2명' },
+  { value: '3_5', label: '3–5명' },
+  { value: '6_10', label: '6–10명' },
+  { value: 'over_10', label: '11명 이상' },
+]
+
+export const PARTNER_BIZ_TYPES: Option[] = [
+  { value: 'corp', label: '법인사업자' },
+  { value: 'sole', label: '개인사업자' },
+  { value: 'none', label: '사업자 등록 전' },
+]
+
+export const PARTNER_LICENSES: Option[] = [
+  { value: 'registered', label: '건설업 등록이 있습니다' },
+  { value: 'preparing', label: '등록을 준비하고 있습니다' },
+  { value: 'none', label: '등록이 없습니다' },
+]
+
+export const PARTNER_EXPERIENCES: Option[] = [
+  { value: 'under_3', label: '3년 미만' },
+  { value: '3_10', label: '3–10년' },
+  { value: 'over_10', label: '10년 이상' },
+]
+
+export const PARTNER_INSURANCES: Option[] = [
+  { value: 'liability', label: '영업배상책임보험' },
+  { value: 'workers', label: '산재·근재보험' },
+  { value: 'none', label: '가입한 보험이 없습니다' },
 ]
 
 export const SPACE_TYPES: Option[] = [
@@ -56,6 +114,8 @@ export const CONCERNS: Option[] = [
   { value: 'subsidy', label: '지원금 가능 여부가 궁금합니다' },
   { value: 'special_work', label: '석면·소방·전기·설비 등 전문 확인이 필요합니다' },
   { value: 'agreement', label: '임대인과 연락 또는 합의가 어렵습니다' },
+  { value: 'schedule', label: '퇴거일까지 일정이 촉박합니다' },
+  { value: 'contractor', label: '믿고 맡길 업체를 찾기 어렵습니다' },
 ]
 
 export const MATERIALS: Option[] = [
@@ -87,11 +147,25 @@ export const SIDO_LIST = [
 export const APPLY_SOURCES = [
   'hero', 'header', 'audience', 'final', 'mobile_bar', 'complete', 'notfound', 'direct',
   'support', 'support_hero', 'support_calc', 'support_final', 'home_subsidy', 'menu',
+  'services', 'service_detail', 'partners', 'guide', 'home_partner', 'home_plus',
 ] as const
+
+/** 파트너 지원 정보 (applicantType 이 partner 일 때만 채워집니다) */
+export interface PartnerInput {
+  company: string
+  trades: string[]
+  teamSize: string
+  bizType: string
+  license: string
+  experience: string
+  insurances: string[]
+}
 
 /** 접수 API로 전송되는 페이로드 형태 */
 export interface ConsultationInput {
   applicantType: string
+  serviceTypes: string[]
+  partner: PartnerInput | null
   spaceType: string
   region: { sido: string; sigungu: string }
   areaRange: string
@@ -117,7 +191,9 @@ export interface ConsultationInput {
 export type FieldErrors = Partial<Record<
   | 'applicantType' | 'spaceType' | 'sido' | 'sigungu' | 'areaRange' | 'exitDate'
   | 'stage' | 'concerns' | 'materials' | 'name' | 'phone' | 'email'
-  | 'method' | 'timeRange' | 'note' | 'privacyConsent' | 'turnstileToken',
+  | 'method' | 'timeRange' | 'note' | 'privacyConsent' | 'turnstileToken'
+  | 'serviceTypes' | 'company' | 'trades' | 'teamSize' | 'bizType' | 'license'
+  | 'experience' | 'insurances',
   string
 >>
 
@@ -155,34 +231,80 @@ export function validateConsultation(data: unknown): {
   const region = (typeof d.region === 'object' && d.region !== null ? d.region : {}) as Record<string, unknown>
   const contact = (typeof d.contact === 'object' && d.contact !== null ? d.contact : {}) as Record<string, unknown>
 
-  // 1단계 — 상담 주체
-  if (!has(APPLICANT_TYPES, d.applicantType)) errors.applicantType = '상담 주체를 선택해 주세요.'
+  const pickList = (options: Option[], raw: unknown): { list: string[]; clean: boolean } => {
+    const arr = Array.isArray(raw) ? raw : []
+    const list = arr.filter((v): v is string => has(options, v))
+    return { list: [...new Set(list)], clean: arr.length === list.length }
+  }
 
-  // 2단계 — 현장 정보
-  if (!has(SPACE_TYPES, d.spaceType)) errors.spaceType = '공간 업종을 선택해 주세요.'
+  // 1단계 — 신청 주체
+  if (!has(APPLICANT_TYPES, d.applicantType)) errors.applicantType = '신청 주체를 선택해 주세요.'
+  const isPartner = d.applicantType === PARTNER_APPLICANT
 
+  // 공통 — 지역 (고객: 현장 위치 / 파트너: 주 활동 지역)
   const sido = asString(region.sido, 10)
   if (!(SIDO_LIST as readonly string[]).includes(sido)) errors.sido = '시·도를 선택해 주세요.'
 
   const sigungu = asString(region.sigungu, 30)
   if (sigungu.length < 1) errors.sigungu = '시·군·구를 입력해 주세요.'
 
-  if (!has(AREA_RANGES, d.areaRange)) errors.areaRange = '면적 구간을 선택해 주세요.'
+  let serviceTypes: string[] = []
+  let concerns: string[] = []
+  let materials: string[] = []
+  let exitDate = ''
+  let partner: PartnerInput | null = null
 
-  const exitDate = asString(d.exitDate, 10)
-  if (exitDate !== '' && !isValidDate(exitDate)) errors.exitDate = '날짜 형식을 확인해 주세요.'
+  if (isPartner) {
+    // 파트너 2~3단계 — 업체 정보, 자격·실적
+    const p = (typeof d.partner === 'object' && d.partner !== null ? d.partner : {}) as Record<string, unknown>
 
-  if (!has(STAGES, d.stage)) errors.stage = '현재 단계를 선택해 주세요.'
+    const trades = pickList(PARTNER_TRADES, p.trades)
+    if (trades.list.length < 1) errors.trades = '주 공종을 1개 이상 선택해 주세요.'
+    if (!trades.clean) errors.trades = '선택값을 다시 확인해 주세요.'
 
-  // 3단계 — 문제·자료
-  const concernsRaw = Array.isArray(d.concerns) ? d.concerns : []
-  const concerns = concernsRaw.filter((c): c is string => has(CONCERNS, c))
-  if (concerns.length < 1) errors.concerns = '걱정되는 문제를 1개 이상 선택해 주세요.'
-  if (concernsRaw.length !== concerns.length) errors.concerns = '선택값을 다시 확인해 주세요.'
+    if (!has(PARTNER_TEAM_SIZES, p.teamSize)) errors.teamSize = '팀 규모를 선택해 주세요.'
+    if (!has(PARTNER_BIZ_TYPES, p.bizType)) errors.bizType = '사업자 형태를 선택해 주세요.'
+    if (!has(PARTNER_LICENSES, p.license)) errors.license = '건설업 등록 여부를 선택해 주세요.'
+    if (!has(PARTNER_EXPERIENCES, p.experience)) errors.experience = '경력을 선택해 주세요.'
 
-  const materialsRaw = Array.isArray(d.materials) ? d.materials : []
-  const materials = materialsRaw.filter((m): m is string => has(MATERIALS, m))
-  if (materialsRaw.length !== materials.length) errors.materials = '선택값을 다시 확인해 주세요.'
+    const insurances = pickList(PARTNER_INSURANCES, p.insurances)
+    if (insurances.list.length < 1) errors.insurances = '보험 가입 현황을 선택해 주세요.'
+    if (!insurances.clean) errors.insurances = '선택값을 다시 확인해 주세요.'
+
+    partner = {
+      company: asString(p.company, 60),
+      trades: trades.list,
+      teamSize: String(p.teamSize ?? ''),
+      bizType: String(p.bizType ?? ''),
+      license: String(p.license ?? ''),
+      experience: String(p.experience ?? ''),
+      insurances: insurances.list,
+    }
+  } else {
+    // 고객 2단계 — 필요한 서비스와 현장 정보
+    const services = pickList(SERVICE_TYPES, d.serviceTypes)
+    if (services.list.length < 1) errors.serviceTypes = '필요한 서비스를 1개 이상 선택해 주세요.'
+    if (!services.clean) errors.serviceTypes = '선택값을 다시 확인해 주세요.'
+    serviceTypes = services.list
+
+    if (!has(SPACE_TYPES, d.spaceType)) errors.spaceType = '공간 업종을 선택해 주세요.'
+    if (!has(AREA_RANGES, d.areaRange)) errors.areaRange = '면적 구간을 선택해 주세요.'
+
+    exitDate = asString(d.exitDate, 10)
+    if (exitDate !== '' && !isValidDate(exitDate)) errors.exitDate = '날짜 형식을 확인해 주세요.'
+
+    if (!has(STAGES, d.stage)) errors.stage = '현재 단계를 선택해 주세요.'
+
+    // 고객 3단계 — 걱정·자료
+    const c = pickList(CONCERNS, d.concerns)
+    if (c.list.length < 1) errors.concerns = '걱정되는 문제를 1개 이상 선택해 주세요.'
+    if (!c.clean) errors.concerns = '선택값을 다시 확인해 주세요.'
+    concerns = c.list
+
+    const m = pickList(MATERIALS, d.materials)
+    if (!m.clean) errors.materials = '선택값을 다시 확인해 주세요.'
+    materials = m.list
+  }
 
   // 4단계 — 연락·동의
   const name = asString(contact.name, 50)
@@ -209,13 +331,16 @@ export function validateConsultation(data: unknown): {
   const turnstileToken = asString(d.turnstileToken, 3000)
   if (turnstileToken.length < 1) errors.turnstileToken = '보안 확인을 완료해 주세요.'
 
+  // 파트너 지원은 현장 정보가 없으므로 기존 NOT NULL 컬럼에 고정값을 넣습니다.
   const value: ConsultationInput = {
     applicantType: String(d.applicantType ?? ''),
-    spaceType: String(d.spaceType ?? ''),
+    serviceTypes,
+    partner,
+    spaceType: isPartner ? 'etc' : String(d.spaceType ?? ''),
     region: { sido, sigungu },
-    areaRange: String(d.areaRange ?? ''),
+    areaRange: isPartner ? 'unknown' : String(d.areaRange ?? ''),
     exitDate,
-    stage: String(d.stage ?? ''),
+    stage: isPartner ? 'partner' : String(d.stage ?? ''),
     concerns,
     materials,
     contact: {

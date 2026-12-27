@@ -16,6 +16,14 @@ import {
   SIDO_LIST,
   APPLY_SOURCES,
   POLICY_VERSION,
+  PARTNER_APPLICANT,
+  SERVICE_TYPES,
+  PARTNER_TRADES,
+  PARTNER_TEAM_SIZES,
+  PARTNER_BIZ_TYPES,
+  PARTNER_LICENSES,
+  PARTNER_EXPERIENCES,
+  PARTNER_INSURANCES,
   validateConsultation,
   type FieldErrors,
   type Option,
@@ -27,18 +35,30 @@ import { usePageMeta } from '../lib/usePageMeta'
 
 const TOTAL_STEPS = 4
 
-/** 단계별로 어떤 필드의 오류를 보여줄지 정의 */
-const stepFields: Array<Array<keyof FieldErrors>> = [
+const contactFields: Array<keyof FieldErrors> = [
+  'name', 'phone', 'email', 'method', 'timeRange', 'note', 'privacyConsent', 'turnstileToken',
+]
+
+/** 단계별로 어떤 필드의 오류를 보여줄지 정의 (고객 신청) */
+const customerStepFields: Array<Array<keyof FieldErrors>> = [
   ['applicantType'],
-  ['spaceType', 'sido', 'sigungu', 'areaRange', 'exitDate', 'stage'],
+  ['serviceTypes', 'spaceType', 'sido', 'sigungu', 'areaRange', 'exitDate', 'stage'],
   ['concerns', 'materials'],
-  ['name', 'phone', 'email', 'method', 'timeRange', 'note', 'privacyConsent', 'turnstileToken'],
+  contactFields,
+]
+
+/** 파트너 지원은 2~3단계가 업체 정보·자격으로 바뀝니다 */
+const partnerStepFields: Array<Array<keyof FieldErrors>> = [
+  ['applicantType'],
+  ['trades', 'sido', 'sigungu', 'teamSize'],
+  ['bizType', 'license', 'experience', 'insurances'],
+  ['company', ...contactFields],
 ]
 
 type SubmitErrorKind = 'network' | 'server' | 'duplicate' | 'turnstile' | 'invalid' | null
 
 export function ApplyPage() {
-  usePageMeta({ title: '무료 원복 상담 신청 | 원상태로', noIndex: true })
+  usePageMeta({ title: `${applyPage.title} | 원상태로`, noIndex: true })
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
@@ -47,8 +67,16 @@ export function ApplyPage() {
     const draft = loadDraft()
     const qsType = searchParams.get('applicantType') ?? ''
     const qsSource = searchParams.get('source') ?? ''
+    const qsService = searchParams.get('service') ?? ''
+    // 서비스 상세에서 넘어온 경우 해당 서비스를 미리 선택합니다
+    const draftServices = draft.serviceTypes ?? []
+    const serviceTypes =
+      SERVICE_TYPES.some((o) => o.value === qsService) && !draftServices.includes(qsService)
+        ? [...draftServices, qsService]
+        : draftServices
     return {
       draft,
+      serviceTypes,
       applicantType: APPLICANT_TYPES.some((o) => o.value === qsType)
         ? qsType
         : (draft.applicantType ?? ''),
@@ -66,6 +94,7 @@ export function ApplyPage() {
 
   // 1~3단계 (비민감 · 새로고침 시 유지)
   const [applicantType, setApplicantType] = useState(initial.applicantType)
+  const [serviceTypes, setServiceTypes] = useState<string[]>(initial.serviceTypes)
   const [spaceType, setSpaceType] = useState(initial.draft.spaceType ?? '')
   const [sido, setSido] = useState(initial.draft.sido ?? '')
   const [sigungu, setSigungu] = useState(initial.draft.sigungu ?? '')
@@ -75,7 +104,20 @@ export function ApplyPage() {
   const [concerns, setConcerns] = useState<string[]>(initial.draft.concerns ?? [])
   const [materials, setMaterials] = useState<string[]>(initial.draft.materials ?? [])
 
+  // 파트너 지원 2~3단계 (비민감 · 새로고침 시 유지)
+  const [trades, setTrades] = useState<string[]>(initial.draft.trades ?? [])
+  const [teamSize, setTeamSize] = useState(initial.draft.teamSize ?? '')
+  const [bizType, setBizType] = useState(initial.draft.bizType ?? '')
+  const [license, setLicense] = useState(initial.draft.license ?? '')
+  const [experience, setExperience] = useState(initial.draft.experience ?? '')
+  const [insurances, setInsurances] = useState<string[]>(initial.draft.insurances ?? [])
+
+  const isPartner = applicantType === PARTNER_APPLICANT
+  const steps = isPartner ? applyPage.partnerSteps : applyPage.steps
+  const stepFields = isPartner ? partnerStepFields : customerStepFields
+
   // 4단계 (민감 · 저장하지 않음 — 지시서 5.1)
+  const [company, setCompany] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -108,6 +150,7 @@ export function ApplyPage() {
     saveDraft({
       step: Math.min(step, 3),
       applicantType,
+      serviceTypes,
       spaceType,
       sido,
       sigungu,
@@ -116,12 +159,26 @@ export function ApplyPage() {
       stage,
       concerns,
       materials,
+      trades,
+      teamSize,
+      bizType,
+      license,
+      experience,
+      insurances,
       source: initial.source,
     })
-  }, [step, applicantType, spaceType, sido, sigungu, areaRange, exitDate, stage, concerns, materials, initial.source])
+  }, [
+    step, applicantType, serviceTypes, spaceType, sido, sigungu, areaRange, exitDate, stage,
+    concerns, materials, trades, teamSize, bizType, license, experience, insurances,
+    initial.source,
+  ])
 
   const buildPayload = () => ({
     applicantType,
+    serviceTypes,
+    partner: isPartner
+      ? { company, trades, teamSize, bizType, license, experience, insurances }
+      : null,
     spaceType,
     region: { sido, sigungu },
     areaRange,
@@ -182,6 +239,26 @@ export function ApplyPage() {
     set(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
   }
 
+  /** '가입한 보험이 없습니다'는 다른 보험과 함께 선택할 수 없습니다 */
+  const toggleInsurance = (value: string) => {
+    if (value === 'none') {
+      setInsurances(insurances.includes('none') ? [] : ['none'])
+      return
+    }
+    const rest = insurances.filter((v) => v !== 'none')
+    setInsurances(rest.includes(value) ? rest.filter((v) => v !== value) : [...rest, value])
+  }
+
+  /** '아직 잘 모르겠어요'는 다른 서비스와 함께 선택할 수 없습니다 */
+  const toggleService = (value: string) => {
+    if (value === 'unsure') {
+      setServiceTypes(serviceTypes.includes('unsure') ? [] : ['unsure'])
+      return
+    }
+    const rest = serviceTypes.filter((v) => v !== 'unsure')
+    setServiceTypes(rest.includes(value) ? rest.filter((v) => v !== value) : [...rest, value])
+  }
+
   const handleSubmit = async () => {
     if (submitting) return // 중복 클릭 차단 (지시서 5.7)
     if (!validateStep(4)) return
@@ -226,7 +303,16 @@ export function ApplyPage() {
           state: {
             consultationId: data.consultationId,
             receivedAt: data.receivedAt,
-            summary: { applicantType, spaceType, sido, sigungu, exitDate, concerns },
+            summary: {
+              applicantType,
+              serviceTypes,
+              spaceType,
+              sido,
+              sigungu,
+              exitDate,
+              concerns,
+              trades,
+            },
           },
         })
         return
@@ -263,7 +349,49 @@ export function ApplyPage() {
     }
   }
 
-  const currentStep = applyPage.steps[step - 1]
+  const currentStep = steps[step - 1]
+  const pageTitle = isPartner ? applyPage.partnerTitle : applyPage.title
+
+  /** 현장 위치(고객)·주 활동 지역(파트너) 공용 입력 */
+  const renderRegionField = (label: string, hint: string) => (
+    <div className="field">
+      <label htmlFor="region-sigungu">{label}</label>
+      <div className="input-row">
+        <select
+          id="region-sido"
+          className="select-input"
+          aria-label="시·도"
+          value={sido}
+          onChange={(e) => setSido(e.target.value)}
+          aria-invalid={Boolean(errors.sido)}
+          aria-describedby={errors.sido ? 'error-sido' : undefined}
+        >
+          <option value="">시·도</option>
+          {SIDO_LIST.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
+        </select>
+        <input
+          id="region-sigungu"
+          className="text-input"
+          type="text"
+          placeholder="시·군·구 (예: 마포구)"
+          autoComplete="address-level2"
+          value={sigungu}
+          onChange={(e) => setSigungu(e.target.value)}
+          aria-invalid={Boolean(errors.sigungu)}
+          aria-describedby={errors.sigungu ? 'error-sigungu' : 'hint-sigungu'}
+        />
+      </div>
+      <p className="field__hint" id="hint-sigungu">
+        {hint}
+      </p>
+      {fieldError('sido', 'error-sido')}
+      {fieldError('sigungu', 'error-sigungu')}
+    </div>
+  )
   const hasErrors = Object.keys(errors).length > 0 || submitError !== null
 
   const fieldError = (key: keyof FieldErrors, id: string) =>
@@ -341,14 +469,14 @@ export function ApplyPage() {
       </header>
 
       <main className="apply-main" id="main">
-        <h1 className="sr-only">{applyPage.title}</h1>
+        <h1 className="sr-only">{pageTitle}</h1>
 
         <div className="apply-layout">
           {/* PC 좌측 진행 단계 안내 (지시서 7.1) — 모바일에서는 상단 진행바로 대체 */}
           <aside className="apply-rail" aria-hidden="true">
-            <p className="apply-rail__title">{applyPage.title}</p>
+            <p className="apply-rail__title">{pageTitle}</p>
             <ol className="apply-rail__steps">
-              {applyPage.steps.map((s, i) => (
+              {steps.map((s, i) => (
                 <li
                   key={s.key}
                   className="apply-rail__step"
@@ -363,7 +491,7 @@ export function ApplyPage() {
             </ol>
             <p className="apply-rail__note">
               <Icon name="info" size={16} />
-              신청만으로 유료 서비스 계약이 체결되지는 않습니다.
+              {isPartner ? applyPage.partnerNotice : applyNotice}
             </p>
           </aside>
 
@@ -377,7 +505,7 @@ export function ApplyPage() {
               <span> / {TOTAL_STEPS}</span>
             </span>
             <span className="apply-progress__label">
-              {applyPage.steps.map((s, i) => (
+              {steps.map((s, i) => (
                 <span key={s.key} aria-hidden={i + 1 !== step}>
                   {i + 1 === step ? s.title : ''}
                 </span>
@@ -392,7 +520,7 @@ export function ApplyPage() {
             aria-valuenow={step}
             aria-valuetext={`${TOTAL_STEPS}단계 중 ${step}단계: ${currentStep.title}`}
           >
-            {applyPage.steps.map((s, i) => (
+            {steps.map((s, i) => (
               <span
                 key={s.key}
                 className="apply-progress__seg"
@@ -421,7 +549,7 @@ export function ApplyPage() {
 
           {step === 1 &&
             renderChoiceGroup({
-              legend: '상담 주체 선택',
+              legend: '신청 주체 선택',
               options: [...APPLICANT_TYPES],
               type: 'radio',
               nameAttr: 'applicantType',
@@ -431,8 +559,19 @@ export function ApplyPage() {
               showDescription: true,
             })}
 
-          {step === 2 && (
+          {step === 2 && !isPartner && (
             <>
+              {renderChoiceGroup({
+                legend: '필요한 서비스 (1개 이상)',
+                options: [...SERVICE_TYPES],
+                type: 'checkbox',
+                nameAttr: 'serviceTypes',
+                selected: serviceTypes,
+                onSelect: toggleService,
+                errorKey: 'serviceTypes',
+                helper: applyPage.serviceHelper,
+              })}
+
               {renderChoiceGroup({
                 legend: '공간 업종',
                 options: [...SPACE_TYPES],
@@ -444,43 +583,7 @@ export function ApplyPage() {
                 columns: 'pills',
               })}
 
-              <div className="field">
-                <label htmlFor="region-sigungu">현장 위치</label>
-                <div className="input-row">
-                  <select
-                    id="region-sido"
-                    className="select-input"
-                    aria-label="시·도"
-                    value={sido}
-                    onChange={(e) => setSido(e.target.value)}
-                    aria-invalid={Boolean(errors.sido)}
-                    aria-describedby={errors.sido ? 'error-sido' : undefined}
-                  >
-                    <option value="">시·도</option>
-                    {SIDO_LIST.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    id="region-sigungu"
-                    className="text-input"
-                    type="text"
-                    placeholder="시·군·구 (예: 마포구)"
-                    autoComplete="address-level2"
-                    value={sigungu}
-                    onChange={(e) => setSigungu(e.target.value)}
-                    aria-invalid={Boolean(errors.sigungu)}
-                    aria-describedby={errors.sigungu ? 'error-sigungu' : 'hint-sigungu'}
-                  />
-                </div>
-                <p className="field__hint" id="hint-sigungu">
-                  상세 주소는 받지 않습니다. 시·군·구까지만 알려 주세요.
-                </p>
-                {fieldError('sido', 'error-sido')}
-                {fieldError('sigungu', 'error-sigungu')}
-              </div>
+              {renderRegionField('현장 위치', '상세 주소는 받지 않습니다. 시·군·구까지만 알려 주세요.')}
 
               {renderChoiceGroup({
                 legend: '면적 구간',
@@ -494,7 +597,7 @@ export function ApplyPage() {
               })}
 
               <div className="field">
-                <label htmlFor="exit-date">계약 종료·퇴거 예정일 (선택)</label>
+                <label htmlFor="exit-date">{applyPage.exitDateLabel}</label>
                 <input
                   id="exit-date"
                   className="text-input"
@@ -523,7 +626,83 @@ export function ApplyPage() {
             </>
           )}
 
-          {step === 3 && (
+          {step === 2 && isPartner && (
+            <>
+              {renderChoiceGroup({
+                legend: '주 공종 (1개 이상)',
+                options: [...PARTNER_TRADES],
+                type: 'checkbox',
+                nameAttr: 'trades',
+                selected: trades,
+                onSelect: (v) => toggleIn(trades, v, setTrades),
+                errorKey: 'trades',
+              })}
+
+              {renderRegionField(applyPage.partnerRegionLabel, applyPage.partnerRegionHint)}
+
+              {renderChoiceGroup({
+                legend: '팀 규모',
+                options: [...PARTNER_TEAM_SIZES],
+                type: 'radio',
+                nameAttr: 'teamSize',
+                selected: teamSize,
+                onSelect: setTeamSize,
+                errorKey: 'teamSize',
+                columns: 'pills',
+              })}
+            </>
+          )}
+
+          {step === 3 && isPartner && (
+            <>
+              {renderChoiceGroup({
+                legend: '사업자 형태',
+                options: [...PARTNER_BIZ_TYPES],
+                type: 'radio',
+                nameAttr: 'bizType',
+                selected: bizType,
+                onSelect: setBizType,
+                errorKey: 'bizType',
+                columns: 'pills',
+              })}
+
+              {renderChoiceGroup({
+                legend: '건설업 등록 여부',
+                options: [...PARTNER_LICENSES],
+                type: 'radio',
+                nameAttr: 'license',
+                selected: license,
+                onSelect: setLicense,
+                errorKey: 'license',
+                columns: 'wide',
+                helper: '공사 금액과 공종에 따라 등록이 필요한 현장은 등록 업체에만 배정합니다.',
+              })}
+
+              {renderChoiceGroup({
+                legend: '경력',
+                options: [...PARTNER_EXPERIENCES],
+                type: 'radio',
+                nameAttr: 'experience',
+                selected: experience,
+                onSelect: setExperience,
+                errorKey: 'experience',
+                columns: 'pills',
+              })}
+
+              {renderChoiceGroup({
+                legend: '보험 가입 현황',
+                options: [...PARTNER_INSURANCES],
+                type: 'checkbox',
+                nameAttr: 'insurances',
+                selected: insurances,
+                onSelect: toggleInsurance,
+                errorKey: 'insurances',
+                columns: 'wide',
+              })}
+            </>
+          )}
+
+          {step === 3 && !isPartner && (
             <>
               {renderChoiceGroup({
                 legend: '가장 걱정되는 문제 (1개 이상)',
@@ -551,8 +730,23 @@ export function ApplyPage() {
 
           {step === 4 && (
             <>
+              {isPartner && (
+                <div className="field">
+                  <label htmlFor="partner-company">{applyPage.companyLabel}</label>
+                  <input
+                    id="partner-company"
+                    className="text-input"
+                    type="text"
+                    autoComplete="organization"
+                    maxLength={60}
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                  />
+                </div>
+              )}
+
               <div className="field">
-                <label htmlFor="contact-name">이름</label>
+                <label htmlFor="contact-name">{isPartner ? '담당자 이름' : '이름'}</label>
                 <input
                   id="contact-name"
                   className="text-input"
@@ -625,7 +819,9 @@ export function ApplyPage() {
                   id="apply-note"
                   className="textarea-input"
                   maxLength={1000}
-                  placeholder={applyPage.notePlaceholder}
+                  placeholder={
+                    isPartner ? applyPage.partnerNotePlaceholder : applyPage.notePlaceholder
+                  }
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   aria-describedby="hint-note"
@@ -712,7 +908,11 @@ export function ApplyPage() {
                 disabled={submitting}
               >
                 {submitting && <span className="btn__spinner" aria-hidden="true" />}
-                {submitting ? applyPage.submittingLabel : applyPage.submitLabel}
+                {submitting
+                  ? applyPage.submittingLabel
+                  : isPartner
+                    ? applyPage.partnerSubmitLabel
+                    : applyPage.submitLabel}
               </button>
             )}
           </div>
@@ -720,7 +920,7 @@ export function ApplyPage() {
           {step === TOTAL_STEPS && (
             <p className="apply-submit-note">
               <Icon name="info" size={16} />
-              {applyNotice}
+              {isPartner ? applyPage.partnerNotice : applyNotice}
             </p>
           )}
         </div>

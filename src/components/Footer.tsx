@@ -11,8 +11,8 @@ export function Footer() {
             <Logo inverse />
             <p>{footer.description}</p>
           </div>
-          <nav className="site-footer__links" aria-label="약관·정책">
-            {footer.legalLinks.map((link) => (
+          <nav className="site-footer__links" aria-label="바로가기">
+            {[...footer.siteLinks, ...footer.legalLinks].map((link) => (
               <Link key={link.to} to={link.to}>
                 {link.label}
               </Link>
