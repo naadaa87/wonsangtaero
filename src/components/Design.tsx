@@ -169,7 +169,14 @@ export function Accordion({ items, prefix = 'faq' }: { items: readonly FaqEntry[
       {items.map(({ id, question, answer }) => {
         const target = `${prefix}-${id}`
         return (
-          <details key={target} id={target} open={hash === '#' + target || undefined}>
+          <details
+            key={target}
+            id={target}
+            open={hash === '#' + target || undefined}
+            onToggle={(e) => {
+              if (e.currentTarget.open) track('content_action', { name: `faq:${id}` })
+            }}
+          >
             <summary>
               {question}
               <Glyph name="plus" size={22} />

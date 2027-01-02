@@ -3,14 +3,8 @@ import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { Action, Label, Subhead } from '../components/Design'
 import { services } from '../content/design'
-import { usePageMeta } from '../lib/usePageMeta'
 
 export function ServicesPage() {
-  usePageMeta({
-    title: '서비스 안내 | 원상태로',
-    description:
-      '상가·사무실 원상복구, 인테리어 철거, 간판과 외부 시설물 철거, 폐기물 처리, 공실 정비를 한곳에서 알아보세요.',
-  })
   const text = [
     '계약서와 입주 당시 사진을 대조해 작업 범위와 수량을 구체화합니다.',
     '남길 시설과 철거할 시설을 나눠 임대인과 함께 볼 수 있는 표로 정리합니다.',

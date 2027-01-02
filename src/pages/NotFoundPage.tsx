@@ -2,10 +2,8 @@ import { Link } from 'react-router-dom'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { notFoundPage } from '../content/siteContent'
-import { usePageMeta } from '../lib/usePageMeta'
 
 export function NotFoundPage() {
-  usePageMeta({ title: '페이지를 찾을 수 없습니다 | 원상태로', noIndex: true })
   return (
     <div className="ws">
       <Header />

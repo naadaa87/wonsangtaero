@@ -26,12 +26,21 @@
 
 ## 2. 도메인 확정 후
 
-- [ ] `index.html` — 주석 처리된 canonical / og:url 두 줄의 주석을 풀고 `[FINAL_DOMAIN]`을 실제 도메인으로 교체
-- [ ] `public/sitemap.xml` — `[FINAL_DOMAIN]` 전체 교체 (서비스·파트너·가이드 페이지 포함)
-- [ ] `public/robots.txt` — 맨 아래 Sitemap 줄의 주석을 풀고 도메인 교체
+- [ ] Pages 환경 변수 `VITE_SITE_URL`에 최종 도메인 등록 후 다시 배포 — canonical, og:url, sitemap, robots, 구조화 데이터가 한꺼번에 바뀝니다 (파일을 직접 고칠 필요 없음)
 - [ ] Pages 환경 변수 `SITE_URL`에 최종 도메인 등록 (API Origin 검증에 사용)
 - [ ] Cloudflare Pages에서 커스텀 도메인 연결, www/루트 중 하나로 301 통일
 - [ ] 기본 제공되는 `*.pages.dev` 주소를 최종 도메인으로 301 리디렉션 (Bulk Redirects)
+
+## 2-1. 관리자 화면과 검색 등록
+
+- [ ] **관리자 비밀번호** — Pages 환경 변수에 `ADMIN_PASSWORD`(비밀, 8자 이상) 등록 후 다시 배포. 등록 전에는 `/admin`이 잠겨 있습니다
+- [ ] `/admin` 로그인 → KPI에 방문이 잡히는지, 접수 관리에 접수 건이 보이는지 확인
+- [ ] 관리자 화면 아래의 “이 브라우저는 방문 통계에서 제외”를 운영자 기기마다 켜기
+- [ ] **네이버 서치어드바이저** 등록 → 확인 값을 `VITE_NAVER_SITE_VERIFICATION`에 넣고 다시 배포 → 사이트맵(`sitemap.xml`)과 RSS(`rss.xml`) 제출
+- [ ] **구글 서치 콘솔** 등록 → 확인 값을 `VITE_GOOGLE_SITE_VERIFICATION`에 넣고 다시 배포 → 사이트맵 제출
+- [ ] (선택) 다음 검색등록, Bing Webmaster Tools 등록
+- [ ] 가이드 글의 법령·제도 내용은 분기마다 한 번 확인하고 `updated` 날짜 갱신 (`src/content/articles.ts`)
+- [ ] 개인정보처리방침 2번 “자동으로 수집되는 방문 기록”의 보관 기간 확정
 
 ## 3. 사업자 정보·연락처 (확정 전 게시 금지)
 
@@ -72,7 +81,7 @@
 - [ ] 360 / 768 / 1024 / 1440px 반응형과 폼 4단계·오류·완료 흐름 육안 확인
 - [ ] iOS Safari, Android Chrome, Samsung Internet에서 한 번씩 접수 흐름 확인
 - [ ] Lighthouse 모바일 기준 주요 항목 90점 이상 확인
-- [ ] Cloudflare Web Analytics 활성화
+- [ ] 관리자 화면 KPI에서 방문·접수 집계 확인 (자체 통계를 쓰므로 Cloudflare Web Analytics는 선택)
 - [ ] 상담 접수 후 응대 담당자와 연락 루틴 확정 (접수만 받고 응대가 늦으면 신뢰가 깎입니다)
 
 ## 출시 게이트

@@ -3,11 +3,9 @@ import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
 import { Icon } from '../components/Icon'
 import type { LegalDoc } from '../content/legalContent'
-import { usePageMeta } from '../lib/usePageMeta'
 
 /** 개인정보처리방침·이용약관 공용 레이아웃 */
 export function LegalPage({ doc }: { doc: LegalDoc }) {
-  usePageMeta({ title: `${doc.title} | 원상태로` })
   return (
     <div className="ws">
       <Header />

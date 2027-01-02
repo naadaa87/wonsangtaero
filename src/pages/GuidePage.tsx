@@ -4,13 +4,11 @@ import { Footer } from '../components/Footer'
 import { Subhead, Band } from '../components/Design'
 import { PreparationList } from '../components/PreparationList'
 import { guideAnchors, plans } from '../content/preparation'
-import { usePageMeta } from '../lib/usePageMeta'
+import { articles, articlesPage } from '../content/articles'
+import { ArticleCards } from '../components/Content'
+import { Link } from 'react-router-dom'
 
 export function GuidePage() {
-  usePageMeta({
-    title: '퇴거 준비 가이드 | 원상태로',
-    description: '퇴거 예정일에 맞춰 일정표를 만들고 현장 체크리스트와 견적서 비교 항목을 확인하세요.',
-  })
   const { hash } = useLocation()
   const navigate = useNavigate()
   const active = Math.max(
@@ -48,6 +46,24 @@ export function GuidePage() {
             일정은 퇴거 준비를 위한 예시입니다. 건물 조건과 공사 규모에 맞게 조정하세요. 체크한 항목은
             새로고침하면 초기화됩니다.
           </p>
+        </section>
+        <section className="block pale" id="articles">
+          <div className="wrap">
+            <h2 className="moreTitle">{articlesPage.title}</h2>
+            <p className="lead">{articlesPage.description}</p>
+            <ArticleCards items={articles} />
+            <p className="moreLinks">
+              <Link className="under" to="/glossary">
+                용어 사전
+              </Link>
+              <Link className="under" to="/faq">
+                자주 묻는 질문
+              </Link>
+              <Link className="under" to="/support">
+                폐업 지원금 안내
+              </Link>
+            </p>
+          </div>
         </section>
         <Band source="guide" />
       </main>

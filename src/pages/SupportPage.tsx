@@ -6,7 +6,6 @@ import { Subhead, Band, Glyph } from '../components/Design'
 import { PreparationList } from '../components/PreparationList'
 import { supportQuestions } from '../content/preparation'
 import { subsidyCalculator, subsidySources } from '../content/subsidyContent'
-import { usePageMeta } from '../lib/usePageMeta'
 
 function EligibilityCheck() {
   const [answers, setAnswers] = useState<Record<number, string>>({})
@@ -152,11 +151,6 @@ function Calculator() {
 }
 
 export function SupportPage() {
-  usePageMeta({
-    title: '폐업·철거 지원금 안내 | 원상태로',
-    description:
-      '희망리턴패키지 점포철거비 지원 공고, 간단 점검, 한도 계산기 및 준비 자료를 확인하세요.',
-  })
   const { hash } = useLocation()
 
   return (

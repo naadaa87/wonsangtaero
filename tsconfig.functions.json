@@ -20,5 +20,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["functions", "shared"]
+  "include": ["functions", "server", "shared"]
 }

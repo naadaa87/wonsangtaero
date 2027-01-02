@@ -13,7 +13,6 @@ import {
   labelOf,
 } from '../../shared/consultationSchema'
 import { formatDateTimeKo } from '../lib/format'
-import { usePageMeta } from '../lib/usePageMeta'
 
 interface CompleteState {
   consultationId: string
@@ -37,7 +36,6 @@ function isCompleteState(value: unknown): value is CompleteState {
 }
 
 export function ApplyCompletePage() {
-  usePageMeta({ title: '접수 완료 | 원상태로', noIndex: true })
   const location = useLocation()
   const navigate = useNavigate()
   const state = isCompleteState(location.state) ? location.state : null

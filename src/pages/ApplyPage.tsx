@@ -31,7 +31,6 @@ import {
 import { loadDraft, saveDraft, clearDraft } from '../lib/applyStorage'
 import { formatPhoneInput } from '../lib/format'
 import { track } from '../lib/analytics'
-import { usePageMeta } from '../lib/usePageMeta'
 
 const TOTAL_STEPS = 4
 
@@ -58,7 +57,6 @@ const partnerStepFields: Array<Array<keyof FieldErrors>> = [
 type SubmitErrorKind = 'network' | 'server' | 'duplicate' | 'turnstile' | 'invalid' | null
 
 export function ApplyPage() {
-  usePageMeta({ title: `${applyPage.title} | 원상태로`, noIndex: true })
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 

@@ -10,13 +10,8 @@ import {
   partnerRules,
   partnerFaq,
 } from '../content/partnersContent'
-import { usePageMeta } from '../lib/usePageMeta'
 const action = '/apply?applicantType=partner&source=partners'
 export function PartnersPage() {
-  usePageMeta({
-    title: '시공 파트너 모집 | 원상태로',
-    description: '철거·원상복구, 외부 시설물, 폐기물 처리 파트너 지원과 등록 절차를 안내합니다.',
-  })
   const more = [
     ['모집 대상', partnerTargets.items],
     ['지원부터 약정까지', partnerSteps.steps.map((step) => step.title + ' · ' + step.description)],

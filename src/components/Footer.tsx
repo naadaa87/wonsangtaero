@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Logo } from './Logo'
 import { nav, footer, roleNotices, operational } from '../content/siteContent'
 import { Glyph } from './Design'
+import { services } from '../content/design'
 
 export function Footer() {
   return (
@@ -19,6 +20,23 @@ export function Footer() {
             ))}
           </nav>
         </div>
+        <nav className="footMore" aria-label="서비스와 자료">
+          <div>
+            <b>서비스</b>
+            {services.map((service) => (
+              <Link key={service.slug} to={`/services/${service.slug}`}>
+                {service.label}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <b>자료</b>
+            <Link to="/guide#articles">가이드 글</Link>
+            <Link to="/glossary">용어 사전</Link>
+            <Link to="/faq">자주 묻는 질문</Link>
+            <Link to="/support">폐업 지원금</Link>
+          </div>
+        </nav>
         <p>
           {roleNotices[0]}
           <br />

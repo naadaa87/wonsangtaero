@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { plans } from '../content/preparation'
 import { Glyph } from './Design'
+import { track } from '../lib/analytics'
 
 function timelineDate(moveDate: string, i: number) {
   const target = new Date(moveDate + 'T12:00:00')
@@ -70,7 +71,10 @@ export function PreparationList({ index }: { index: number }) {
         <button type="button" onClick={() => update([])}>
           선택 초기화
         </button>
-        <button type="button" className="print" onClick={() => window.print()}>
+        <button type="button" className="print" onClick={() => {
+            track('content_action', { name: 'guide_print' })
+            window.print()
+          }}>
           <Glyph name="print" size={17} />
           인쇄 / PDF 저장
         </button>

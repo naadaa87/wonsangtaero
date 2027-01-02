@@ -5,7 +5,9 @@ import { Footer } from '../components/Footer'
 import { Action, Accordion, Glyph, Label } from '../components/Design'
 import { faq } from '../content/siteContent'
 import { slides, services, scopeItems, stages } from '../content/design'
-import { usePageMeta } from '../lib/usePageMeta'
+import { articles } from '../content/articles'
+import { ArticleCards } from '../components/Content'
+import { track } from '../lib/analytics'
 
 function Hero() {
   const [index, setIndex] = useState(0)
@@ -82,8 +84,12 @@ function Hero() {
   )
 }
 function Scope() {
-  const [scope, setScope] = useState(0)
+  const [scope, setScopeIndex] = useState(0)
   const item = scopeItems[scope]
+  function setScope(index: number) {
+    setScopeIndex(index)
+    track('content_action', { name: 'scope_example' })
+  }
   return (
     <section id="scope" className="block pale">
       <div className="wrap">
@@ -196,8 +202,9 @@ function Process() {
     </section>
   )
 }
+const homeArticles = ['restoration-scope', 'demolition-cost-factors', 'subsidy-before-demolition']
+
 export function HomePage() {
-  usePageMeta({ title: '원상태로 | 상업공간 철거·원상복구 전문 플랫폼' })
   return (
     <div className="ws">
       <Header />
@@ -243,6 +250,20 @@ export function HomePage() {
             </article>
           </div>
         </section>
+        <section className="wrap block" id="guide-posts">
+          <Label>퇴거 가이드</Label>
+          <h2>퇴거를 준비하며 가장 많이 묻는 것들</h2>
+          <p className="lead">범위와 비용, 지원금까지 질문별로 정리했습니다.</p>
+          <ArticleCards items={articles.filter((a) => homeArticles.includes(a.slug))} />
+          <p className="moreLinks">
+            <Link className="under" to="/guide#articles">
+              가이드 글 전체 보기
+            </Link>
+            <Link className="under" to="/glossary">
+              용어 사전
+            </Link>
+          </p>
+        </section>
         <section className="wrap block" id="faq">
           <div className="faqs">
             <div>
@@ -253,6 +274,7 @@ export function HomePage() {
                 무료 상담 신청
               </Action>
               <div id="audience" className="audienceLinks">
+                <Link to="/faq">질문 전체 보기</Link>
                 <Link to="/apply?applicantType=landlord&source=audience">임대인·공실 정비 문의</Link>
                 <Link to="/apply?applicantType=franchise&source=audience">다점포·본사 문의</Link>
               </div>

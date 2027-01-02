@@ -6,7 +6,7 @@
  */
 
 /** 약관·개인정보 문서 버전. 문서를 개정하면 이 값을 함께 올립니다. */
-export const POLICY_VERSION = '2026-12-28.draft'
+export const POLICY_VERSION = '2027-01-02.draft'
 
 export type Option = { value: string; label: string; description?: string }
 

@@ -19,6 +19,7 @@ import {
   POLICY_VERSION,
   type ConsultationInput,
 } from '../../shared/consultationSchema'
+import { ensureSchema } from '../../server/schema'
 
 interface Env {
   DB: D1Database
@@ -152,7 +153,9 @@ export const onRequestPost: PagesFunction<Env> = async (ctx) => {
       return json(409, { success: false, error: 'duplicate' })
     }
 
-    // 5) 저장
+    // 5) 저장 — 나중에 추가된 컬럼(서비스·파트너·진행 상태)이 없으면 먼저 만듭니다.
+    //    실패해도 아래의 구버전 호환 저장으로 접수는 유지됩니다.
+    await ensureSchema(env.DB).catch(() => {})
     const consultationId = generateConsultationId()
     const baseColumns = `id, applicant_type, space_type, region_sido, region_sigungu,
         area_range, exit_date, stage, concerns, materials,

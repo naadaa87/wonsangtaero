@@ -3,11 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>원상태로 | 상업공간 철거·원상복구 전문 플랫폼</title>
-    <meta
-      name="description"
-      content="현장을 확인해 범위확인서를 먼저 만들고, 확인 절차를 거친 시공팀 배정부터 완료 검수·정산까지 한 흐름으로 관리합니다."
-    />
     <meta name="theme-color" content="#ffcf19" />
     <link rel="icon" type="image/svg+xml" href="/brand/wst/symbol.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -16,53 +11,15 @@
     <link rel="preload" href="/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/pretendard/pretendard.css" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="원상태로" />
-    <meta property="og:title" content="철거부터 원상복구까지, 한 번에 원상태로." />
-    <meta
-      property="og:description"
-      content="현장을 확인해 범위확인서를 먼저 만들고, 확인 절차를 거친 시공팀 배정부터 완료 검수·정산까지 한 흐름으로 관리합니다."
-    />
-    <meta property="og:image" content="https://wonsangtaero.pages.dev/brand/wst/share.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="철거부터 원상복구까지, 한 번에 원상태로." />
-    <meta
-      name="twitter:description"
-      content="현장을 확인해 범위확인서를 먼저 만들고, 확인 절차를 거친 시공팀 배정부터 완료 검수·정산까지 한 흐름으로 관리합니다."
-    />
-    <meta name="twitter:image" content="https://wonsangtaero.pages.dev/brand/wst/share.jpg" />
-
     <!--
-      canonical / og:url 은 최종 도메인 확정 후 아래 형태로 추가합니다. (LAUNCH_CHECKLIST 참고)
-      <link rel="canonical" href="https://[FINAL_DOMAIN]/" />
-      <meta property="og:url" content="https://[FINAL_DOMAIN]/" />
+      아래 seo 구간은 빌드 때 페이지별 값으로 바뀝니다 (scripts/prerender.mjs).
+      제목·설명·canonical·공유 이미지·구조화 데이터는 src/seo/routes.ts 에서 고칩니다.
     -->
-
-    <!-- 구조화 데이터: Organization + Service 만 사용 (지시서 9.2) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "name": "원상태로",
-            "description": "범위를 먼저 정리하고 시공팀 배정부터 완료 검수·정산까지 관리하는 철거·원상복구 플랫폼",
-            "slogan": "철거부터 원상복구까지, 한 번에 원상태로."
-          },
-          {
-            "@type": "Service",
-            "name": "원상태로 철거·원상복구 관리",
-            "serviceType": "상가·사무실 원상복구, 인테리어 철거, 간판·외부 시설물 철거, 폐기물·집기 처리, 공실 정비",
-            "provider": { "@type": "Organization", "name": "원상태로" },
-            "description": "현장을 확인해 범위확인서를 먼저 만들고, 확인 절차를 거친 시공팀 배정부터 완료 검수·정산까지 한 흐름으로 관리합니다."
-          }
-        ]
-      }
-    </script>
+    <!--seo:start-->
+    <title>원상태로 | 상가·사무실 철거·원상복구 전문 플랫폼</title>
+    <meta name="description" content="상가·사무실 원상복구와 인테리어 철거, 간판·폐기물 처리까지. 현장을 확인해 범위확인서를 먼저 만들고 시공팀 배정부터 완료 검수·정산까지 관리합니다." />
+    <!--seo:end-->
+    <link rel="alternate" type="application/rss+xml" title="원상태로 퇴거 가이드" href="/rss.xml" />
   </head>
   <body>
     <div id="root"></div>
